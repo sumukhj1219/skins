@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/*
+ * Skins design system: site-wide tokens.
+ * The site is dark by default. Theme colors (Supabase, Vercel, ...) apply only
+ * inside the preview and must not use these tokens.
+ */
+:root {
+  color-scheme: dark;
+  --background: #232326;
+  --foreground: #f7f8f8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
