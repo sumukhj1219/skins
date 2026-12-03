@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, type KeyboardEvent, type ReactNode } from "react";
 import { badgeVariants } from "@/components/ui/badge";
-import { cn } from "@/lib/cn";
 
 export type TargetPanel = { id: string; label: string; content: ReactNode };
 
@@ -10,8 +9,21 @@ export type TargetPanel = { id: string; label: string; content: ReactNode };
  * Tabs for switching between preview targets. Every panel is rendered once and
  * hidden when inactive, so switching is instant.
  */
-export function TargetTabs({ panels }: { panels: TargetPanel[] }) {
-  const [active, setActive] = useState(panels[0].id);
+export function TargetTabs({
+  panels,
+  active,
+  onChange,
+  trailing,
+  footer,
+}: {
+  panels: TargetPanel[];
+  active: string;
+  onChange: (id: string) => void;
+  /** Extra controls at the end of the tab row (e.g. the mode toggle). */
+  trailing?: ReactNode;
+  /** A line under the tab row (e.g. install instructions). */
+  footer?: ReactNode;
+}) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function onKeyDown(event: KeyboardEvent, index: number) {
@@ -19,17 +31,15 @@ export function TargetTabs({ panels }: { panels: TargetPanel[] }) {
     if (!step) return;
     event.preventDefault();
     const next = (index + step + panels.length) % panels.length;
-    setActive(panels[next].id);
+    onChange(panels[next].id);
     tabRefs.current[next]?.focus();
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-6">
-      <div
-        role="tablist"
-        aria-label="Preview target"
-        className="flex flex-wrap justify-center gap-2"
-      >
+    <div className="flex w-full flex-col items-center gap-8">
+      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-2">
+      <div role="tablist" aria-label="Preview target" className="contents">
         {panels.map((panel, i) => {
           const selected = panel.id === active;
           return (
@@ -44,18 +54,18 @@ export function TargetTabs({ panels }: { panels: TargetPanel[] }) {
               aria-selected={selected}
               aria-controls={`panel-${panel.id}`}
               tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(panel.id)}
+              onClick={() => onChange(panel.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={cn(
-                badgeVariants({ selected }),
-                "transition-colors",
-                !selected && "hover:bg-foreground/10",
-              )}
+              className={badgeVariants({ selected })}
             >
               {panel.label}
             </button>
           );
         })}
+      </div>
+      {trailing}
+      </div>
+      {footer}
       </div>
 
       {panels.map((panel) => (

@@ -1,0 +1,136 @@
+{
+  "id": "vesper",
+  "name": "Vesper",
+  "inspiredBy": "Vesper",
+  "category": "classic",
+  "variants": {
+    "dark": {
+      "surface": {
+        "base": "#101010",
+        "raised": "#161616",
+        "sunken": "#0b0b0b",
+        "border": "#272727",
+        "hover": "#1b1b1b",
+        "selection": "#2a2a2a"
+      },
+      "text": {
+        "primary": "#ffffff",
+        "muted": "#a0a0a0",
+        "subtle": "#7c7c7c"
+      },
+      "accent": {
+        "base": "#ffc799",
+        "onAccent": "#000000"
+      },
+      "status": {
+        "success": "#99ffe4",
+        "warning": "#ffc799",
+        "error": "#ff8080",
+        "info": "#a0a0a0"
+      },
+      "diff": {
+        "addedBg": "#2b403a",
+        "removedBg": "#402626",
+        "addedText": "#99ffe4",
+        "removedText": "#ff8080"
+      },
+      "syntax": {
+        "keyword": "#a0a0a0",
+        "storage": "#a0a0a0",
+        "string": "#99ffe4",
+        "function": "#ffc799",
+        "type": "#ffc799",
+        "variable": "#ffffff",
+        "property": "#ffffff",
+        "number": "#ffc799",
+        "comment": "#8b8b8b",
+        "punctuation": "#a0a0a0",
+        "bracket1": "#ffffff",
+        "bracket2": "#ffffff",
+        "bracket3": "#ffffff"
+      },
+      "terminal": {
+        "black": "#0b0b0b",
+        "red": "#ff8080",
+        "green": "#99ffe4",
+        "yellow": "#ffc799",
+        "blue": "#a0a0a0",
+        "magenta": "#a0a0a0",
+        "cyan": "#99ffe4",
+        "white": "#ffffff",
+        "brightBlack": "#7c7c7c",
+        "brightRed": "#ffa0a0",
+        "brightGreen": "#b3ffeb",
+        "brightYellow": "#ffd5b3",
+        "brightBlue": "#b8b8b8",
+        "brightMagenta": "#b8b8b8",
+        "brightCyan": "#b3ffeb",
+        "brightWhite": "#ffffff"
+      }
+    },
+    "light": {
+      "surface": {
+        "base": "#fafaf8",
+        "raised": "#f5f5f3",
+        "sunken": "#eeeeec",
+        "border": "#d9d9d7",
+        "hover": "#ededeb",
+        "selection": "#eaeae6"
+      },
+      "text": {
+        "primary": "#101010",
+        "muted": "#5c5c5c",
+        "subtle": "#919190"
+      },
+      "accent": {
+        "base": "#ffc799",
+        "onAccent": "#000000"
+      },
+      "status": {
+        "success": "#077963",
+        "warning": "#a3561a",
+        "error": "#c0392b",
+        "info": "#5c5c5c"
+      },
+      "diff": {
+        "addedBg": "#d4e6e1",
+        "removedBg": "#f1dbd7",
+        "addedText": "#036f5b",
+        "removedText": "#b62e21"
+      },
+      "syntax": {
+        "keyword": "#5c5c5c",
+        "storage": "#5c5c5c",
+        "string": "#077963",
+        "function": "#a3561a",
+        "type": "#a3561a",
+        "variable": "#101010",
+        "property": "#101010",
+        "number": "#a3561a",
+        "comment": "#6a6a6a",
+        "punctuation": "#5c5c5c",
+        "bracket1": "#101010",
+        "bracket2": "#101010",
+        "bracket3": "#101010"
+      },
+      "terminal": {
+        "black": "#101010",
+        "red": "#c0392b",
+        "green": "#0f7c66",
+        "yellow": "#a3561a",
+        "blue": "#5c5c5c",
+        "magenta": "#5c5c5c",
+        "cyan": "#0f7c66",
+        "white": "#eeeeec",
+        "brightBlack": "#919190",
+        "brightRed": "#a33025",
+        "brightGreen": "#0d6957",
+        "brightYellow": "#8b4916",
+        "brightBlue": "#4e4e4e",
+        "brightMagenta": "#4e4e4e",
+        "brightCyan": "#0d6957",
+        "brightWhite": "#fafaf8"
+      }
+    }
+  }
+}

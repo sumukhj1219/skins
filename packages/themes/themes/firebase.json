@@ -1,0 +1,136 @@
+{
+  "id": "firebase",
+  "name": "Firebase",
+  "inspiredBy": "Firebase",
+  "category": "brand",
+  "variants": {
+    "dark": {
+      "surface": {
+        "base": "#1b1c1f",
+        "raised": "#232427",
+        "sunken": "#141518",
+        "border": "#333438",
+        "hover": "#292a2e",
+        "selection": "#503216"
+      },
+      "text": {
+        "primary": "#eee6e0",
+        "muted": "#aaa39d",
+        "subtle": "#77706b"
+      },
+      "accent": {
+        "base": "#ff9100",
+        "onAccent": "#110904"
+      },
+      "status": {
+        "success": "#6fd087",
+        "warning": "#e0af3b",
+        "error": "#fd968f",
+        "info": "#87bafd"
+      },
+      "diff": {
+        "addedBg": "#1c3722",
+        "removedBg": "#462522",
+        "addedText": "#83dc97",
+        "removedText": "#ffaba3"
+      },
+      "syntax": {
+        "keyword": "#fd91b3",
+        "storage": "#b7aaff",
+        "string": "#38d4ab",
+        "function": "#f8a051",
+        "type": "#6ac1fd",
+        "property": "#df98ee",
+        "number": "#ccb93f",
+        "bracket1": "#8ecb6e",
+        "bracket2": "#fd9695",
+        "bracket3": "#9db4fe",
+        "variable": "#eee6e0",
+        "comment": "#928b85",
+        "punctuation": "#aaa39d"
+      },
+      "terminal": {
+        "black": "#141518",
+        "red": "#f47b74",
+        "green": "#53be70",
+        "yellow": "#ce9c0f",
+        "blue": "#62a7fd",
+        "magenta": "#ce83de",
+        "cyan": "#14bbc2",
+        "white": "#eee6e0",
+        "brightBlack": "#77706b",
+        "brightRed": "#fdb5af",
+        "brightGreen": "#8fe1a1",
+        "brightYellow": "#eec469",
+        "brightBlue": "#a8ceff",
+        "brightMagenta": "#edb1fb",
+        "brightCyan": "#54e2e9",
+        "brightWhite": "#ffffff"
+      }
+    },
+    "light": {
+      "surface": {
+        "base": "#fdf9f6",
+        "raised": "#f9f5f2",
+        "sunken": "#f3efec",
+        "border": "#dcd8d5",
+        "hover": "#eeeae7",
+        "selection": "#f8d7bd"
+      },
+      "text": {
+        "primary": "#1f1915",
+        "muted": "#635c57",
+        "subtle": "#958e88"
+      },
+      "accent": {
+        "base": "#d37807",
+        "onAccent": "#110904"
+      },
+      "status": {
+        "success": "#087736",
+        "warning": "#7d5e07",
+        "error": "#a43b38",
+        "info": "#2063b0"
+      },
+      "diff": {
+        "addedBg": "#d9f3dd",
+        "removedBg": "#ffe4e1",
+        "addedText": "#015e28",
+        "removedText": "#862726"
+      },
+      "syntax": {
+        "keyword": "#9f395f",
+        "storage": "#6551ac",
+        "string": "#0d745c",
+        "function": "#915104",
+        "type": "#026a9e",
+        "property": "#864493",
+        "number": "#70640c",
+        "bracket1": "#3b740f",
+        "bracket2": "#a43a40",
+        "bracket3": "#465bb2",
+        "variable": "#1f1915",
+        "comment": "#716a65",
+        "punctuation": "#635c57"
+      },
+      "terminal": {
+        "black": "#1f1915",
+        "red": "#a83634",
+        "green": "#087736",
+        "yellow": "#7d5e07",
+        "blue": "#1762b6",
+        "magenta": "#874197",
+        "cyan": "#007176",
+        "white": "#dcd8d5",
+        "brightBlack": "#958e88",
+        "brightRed": "#bd615b",
+        "brightGreen": "#439458",
+        "brightYellow": "#a1790c",
+        "brightBlue": "#4c82c6",
+        "brightMagenta": "#a067ac",
+        "brightCyan": "#0d9298",
+        "brightWhite": "#fdf9f6"
+      }
+    }
+  }
+}

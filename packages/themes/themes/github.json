@@ -1,0 +1,136 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "inspiredBy": "GitHub",
+  "category": "brand",
+  "variants": {
+    "dark": {
+      "surface": {
+        "base": "#0d1117",
+        "raised": "#15191f",
+        "sunken": "#070b10",
+        "border": "#24282f",
+        "hover": "#1a1f25",
+        "selection": "#192d4b"
+      },
+      "text": {
+        "primary": "#e3e8f0",
+        "muted": "#a0a5ac",
+        "subtle": "#6d7279"
+      },
+      "accent": {
+        "base": "#2f81f7",
+        "onAccent": "#060b14"
+      },
+      "status": {
+        "success": "#6fd087",
+        "warning": "#e0af3b",
+        "error": "#fd968f",
+        "info": "#87bafd"
+      },
+      "diff": {
+        "addedBg": "#0f2a16",
+        "removedBg": "#381917",
+        "addedText": "#83dc97",
+        "removedText": "#ffaba3"
+      },
+      "syntax": {
+        "keyword": "#18d0d6",
+        "storage": "#9dc862",
+        "string": "#fe93a7",
+        "function": "#8bb9fe",
+        "type": "#e8ab3e",
+        "property": "#5bd295",
+        "number": "#c2a5fd",
+        "bracket1": "#ec94dd",
+        "bracket2": "#04ccf3",
+        "bracket3": "#c0be46",
+        "variable": "#e3e8f0",
+        "comment": "#82868e",
+        "punctuation": "#a0a5ac"
+      },
+      "terminal": {
+        "black": "#070b10",
+        "red": "#f47b74",
+        "green": "#53be70",
+        "yellow": "#ce9c0f",
+        "blue": "#62a7fd",
+        "magenta": "#ce83de",
+        "cyan": "#14bbc2",
+        "white": "#e3e8f0",
+        "brightBlack": "#6d7279",
+        "brightRed": "#fdb5af",
+        "brightGreen": "#8fe1a1",
+        "brightYellow": "#eec469",
+        "brightBlue": "#a8ceff",
+        "brightMagenta": "#edb1fb",
+        "brightCyan": "#54e2e9",
+        "brightWhite": "#ffffff"
+      }
+    },
+    "light": {
+      "surface": {
+        "base": "#ffffff",
+        "raised": "#fbfbfb",
+        "sunken": "#f5f5f5",
+        "border": "#dedede",
+        "hover": "#f0f0f0",
+        "selection": "#cce0fd"
+      },
+      "text": {
+        "primary": "#171b20",
+        "muted": "#595e65",
+        "subtle": "#8b8f97"
+      },
+      "accent": {
+        "base": "#2f81f7",
+        "onAccent": "#060b14"
+      },
+      "status": {
+        "success": "#087736",
+        "warning": "#7d5e07",
+        "error": "#a43b38",
+        "info": "#2063b0"
+      },
+      "diff": {
+        "addedBg": "#d9f3dd",
+        "removedBg": "#ffe4e1",
+        "addedText": "#015e28",
+        "removedText": "#862726"
+      },
+      "syntax": {
+        "keyword": "#007275",
+        "storage": "#4d7003",
+        "string": "#a23953",
+        "function": "#2b61b1",
+        "type": "#825b0b",
+        "property": "#04764a",
+        "number": "#6f4da7",
+        "bracket1": "#903f84",
+        "bracket2": "#006f85",
+        "bracket3": "#696708",
+        "variable": "#171b20",
+        "comment": "#6a6f76",
+        "punctuation": "#595e65"
+      },
+      "terminal": {
+        "black": "#171b20",
+        "red": "#a83634",
+        "green": "#087736",
+        "yellow": "#7d5e07",
+        "blue": "#1762b6",
+        "magenta": "#874197",
+        "cyan": "#007176",
+        "white": "#dedede",
+        "brightBlack": "#8b8f97",
+        "brightRed": "#bd615b",
+        "brightGreen": "#439458",
+        "brightYellow": "#a1790c",
+        "brightBlue": "#4c82c6",
+        "brightMagenta": "#a067ac",
+        "brightCyan": "#0d9298",
+        "brightWhite": "#ffffff"
+      }
+    }
+  }
+}

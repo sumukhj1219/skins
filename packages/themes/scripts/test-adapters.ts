@@ -1,0 +1,52 @@
+/**
+ * Generates every theme for every tool and checks each file is well formed:
+ * JSON parses with the expected keys, the .tmTheme is valid XML with all
+ * colors as #rrggbb, and Ghostty files have 16 palette entries.
+ *
+ *   node scripts/test-adapters.ts [outDir]
+ */
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { adapters } from "../src/adapters/index.ts";
+import { themeSchema, type Theme } from "../src/schema.ts";
+
+const dir = new URL("../themes/", import.meta.url);
+const themes: Theme[] = readdirSync(dir)
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => themeSchema.parse(JSON.parse(readFileSync(new URL(f, dir), "utf8"))));
+
+const out = process.argv[2];
+const hex = /^#[0-9a-f]{6}$/i;
+let failures = 0;
+const fail = (msg: string) => (failures++, console.error("✗ " + msg));
+
+for (const theme of themes) {
+  for (const mode of ["dark", "light"] as const) {
+    for (const [target, adapt] of Object.entries(adapters)) {
+      const file = adapt(theme, mode);
+      const where = `${target} ${theme.id} ${mode}`;
+      if (out) {
+        mkdirSync(`${out}/${target}`, { recursive: true });
+        writeFileSync(`${out}/${target}/${file.filename}`, file.content);
+      }
+      if (file.mimeType === "application/json") {
+        const json = JSON.parse(file.content);
+        const colors = target === "claude-code" ? Object.values(json.overrides) : [json.canvas, json.accent, ...Object.values(json.colors)];
+        if (!colors.every((c) => hex.test(String(c)))) fail(`${where}: bad color`);
+        if (json.base && json.base !== mode) fail(`${where}: base`);
+        if (json.appearance && json.appearance !== mode) fail(`${where}: appearance`);
+      } else if (target === "ghostty") {
+        const palette = file.content.split("\n").filter((l) => l.startsWith("palette = "));
+        if (palette.length !== 16) fail(`${where}: ${palette.length} palette entries`);
+        for (const line of file.content.split("\n").filter((l) => l && !l.startsWith("#"))) {
+          const value = line.split(" = ")[1]?.replace(/^\d+=/, "");
+          if (!value || !hex.test(value)) fail(`${where}: ${line}`);
+        }
+      } else {
+        const colors = [...file.content.matchAll(/<string>(#[^<]*)<\/string>/g)].map((m) => m[1]);
+        if (colors.length < 20 || !colors.every((c) => hex.test(c))) fail(`${where}: bad tmTheme colors`);
+      }
+    }
+  }
+}
+console.log(failures ? `\n${failures} failures.` : `All ${themes.length * 2 * Object.keys(adapters).length} files are well formed.`);
+process.exit(failures ? 1 : 0);

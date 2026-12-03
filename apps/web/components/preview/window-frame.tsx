@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
 import { macFontStack } from "./fonts";
 
 /** macOS window buttons: close, minimize, zoom. */
@@ -15,11 +16,14 @@ const trafficLights = [
 export function WindowFrame({
   title,
   titleBar,
+  seamless = false,
   children,
 }: {
   title?: string;
   /** Replaces the centered title, for apps with their own title bar. */
   titleBar?: ReactNode;
+  /** Title bar in the content's background with no divider, as terminals draw it. */
+  seamless?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -27,7 +31,12 @@ export function WindowFrame({
       className="flex h-full flex-col overflow-hidden border border-(--p-surface-border) bg-(--p-surface-base) text-(--p-text-primary) shadow-[0_24px_64px_-12px_rgb(0_0_0/0.45),0_0_0_0.5px_rgb(0_0_0/0.4)]"
       style={{ fontFamily: macFontStack }}
     >
-      <div className="relative flex h-[38px] shrink-0 items-center border-b border-(--p-surface-border) bg-(--p-surface-sunken) pr-3 pl-[13px]">
+      <div
+        className={cn(
+          "relative flex h-[38px] shrink-0 items-center pr-3 pl-[13px]",
+          !seamless && "border-b border-(--p-surface-border) bg-(--p-surface-sunken)",
+        )}
+      >
         <div className="relative z-10 flex gap-2" aria-hidden>
           {trafficLights.map(({ fill, rim }) => (
             <span

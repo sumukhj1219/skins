@@ -1,0 +1,136 @@
+{
+  "id": "railway",
+  "name": "Railway",
+  "inspiredBy": "Railway",
+  "category": "brand",
+  "variants": {
+    "dark": {
+      "surface": {
+        "base": "#13111c",
+        "raised": "#1b1924",
+        "sunken": "#0d0b15",
+        "border": "#2a2835",
+        "hover": "#211f2b",
+        "selection": "#352748"
+      },
+      "text": {
+        "primary": "#e9e6ef",
+        "muted": "#a6a3ab",
+        "subtle": "#737078"
+      },
+      "accent": {
+        "base": "#853bce",
+        "onAccent": "#ffffff"
+      },
+      "status": {
+        "success": "#6fd087",
+        "warning": "#e0af3b",
+        "error": "#fd968f",
+        "info": "#87bafd"
+      },
+      "diff": {
+        "addedBg": "#112c18",
+        "removedBg": "#3a1b19",
+        "addedText": "#83dc97",
+        "removedText": "#ffaba3"
+      },
+      "syntax": {
+        "keyword": "#6dc0fe",
+        "storage": "#32d4ae",
+        "string": "#fd9c5d",
+        "function": "#c8a1ff",
+        "type": "#a8c559",
+        "property": "#18cfdb",
+        "number": "#f492d0",
+        "bracket1": "#fd959a",
+        "bracket2": "#91b7fe",
+        "bracket3": "#69d18b",
+        "variable": "#e9e6ef",
+        "comment": "#87858c",
+        "punctuation": "#a6a3ab"
+      },
+      "terminal": {
+        "black": "#0d0b15",
+        "red": "#f47b74",
+        "green": "#53be70",
+        "yellow": "#ce9c0f",
+        "blue": "#62a7fd",
+        "magenta": "#ce83de",
+        "cyan": "#14bbc2",
+        "white": "#e9e6ef",
+        "brightBlack": "#737078",
+        "brightRed": "#fdb5af",
+        "brightGreen": "#8fe1a1",
+        "brightYellow": "#eec469",
+        "brightBlue": "#a8ceff",
+        "brightMagenta": "#edb1fb",
+        "brightCyan": "#54e2e9",
+        "brightWhite": "#ffffff"
+      }
+    },
+    "light": {
+      "surface": {
+        "base": "#fbf9fe",
+        "raised": "#f7f5fa",
+        "sunken": "#f1eff4",
+        "border": "#dad8dd",
+        "hover": "#eceaef",
+        "selection": "#e4d7fa"
+      },
+      "text": {
+        "primary": "#1c191f",
+        "muted": "#5f5c63",
+        "subtle": "#908d95"
+      },
+      "accent": {
+        "base": "#853bce",
+        "onAccent": "#ffffff"
+      },
+      "status": {
+        "success": "#087736",
+        "warning": "#7d5e07",
+        "error": "#a43b38",
+        "info": "#2063b0"
+      },
+      "diff": {
+        "addedBg": "#d9f3dd",
+        "removedBg": "#ffe4e1",
+        "addedText": "#015e28",
+        "removedText": "#862726"
+      },
+      "syntax": {
+        "keyword": "#0e699f",
+        "storage": "#06745d",
+        "string": "#994b06",
+        "function": "#734ba4",
+        "type": "#576d05",
+        "property": "#007178",
+        "number": "#963c79",
+        "bracket1": "#a43945",
+        "bracket2": "#365fb2",
+        "bracket3": "#00773c",
+        "variable": "#1c191f",
+        "comment": "#6d6a72",
+        "punctuation": "#5f5c63"
+      },
+      "terminal": {
+        "black": "#1c191f",
+        "red": "#a83634",
+        "green": "#087736",
+        "yellow": "#7d5e07",
+        "blue": "#1762b6",
+        "magenta": "#874197",
+        "cyan": "#007176",
+        "white": "#dad8dd",
+        "brightBlack": "#908d95",
+        "brightRed": "#bd615b",
+        "brightGreen": "#439458",
+        "brightYellow": "#a1790c",
+        "brightBlue": "#4c82c6",
+        "brightMagenta": "#a067ac",
+        "brightCyan": "#0d9298",
+        "brightWhite": "#fbf9fe"
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "pnpm --filter @skins/web dev",
     "build": "pnpm --filter @skins/web build",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "check:themes": "pnpm --filter @skins/themes check"
   }
 }

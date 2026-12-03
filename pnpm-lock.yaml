@@ -190,6 +190,9 @@ importers:
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@skins/themes':
+        specifier: workspace:*
+        version: link:../../packages/themes
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -232,6 +235,19 @@ importers:
         version: 4.3.3
       typescript:
         specifier: ^5
+        version: 5.9.3
+
+  packages/themes:
+    dependencies:
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: ^20.19.43
+        version: 20.19.43
+      typescript:
+        specifier: ^5.9.3
         version: 5.9.3
 
 packages:

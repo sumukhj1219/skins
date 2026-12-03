@@ -1,0 +1,136 @@
+{
+  "id": "neon",
+  "name": "Neon",
+  "inspiredBy": "Neon",
+  "category": "brand",
+  "variants": {
+    "dark": {
+      "surface": {
+        "base": "#0c0d0d",
+        "raised": "#141515",
+        "sunken": "#060707",
+        "border": "#232424",
+        "hover": "#191a1a",
+        "selection": "#003120"
+      },
+      "text": {
+        "primary": "#e1eae5",
+        "muted": "#9ea7a2",
+        "subtle": "#6c746f"
+      },
+      "accent": {
+        "base": "#34d59a",
+        "onAccent": "#040e09"
+      },
+      "status": {
+        "success": "#6fd087",
+        "warning": "#e0af3b",
+        "error": "#fd968f",
+        "info": "#87bafd"
+      },
+      "diff": {
+        "addedBg": "#0a2511",
+        "removedBg": "#331412",
+        "addedText": "#83dc97",
+        "removedText": "#ffaba3"
+      },
+      "syntax": {
+        "keyword": "#c8bb41",
+        "storage": "#fd9883",
+        "string": "#a0b3fe",
+        "function": "#4ed39e",
+        "type": "#f591cf",
+        "property": "#f6a24e",
+        "number": "#19cfdc",
+        "bracket1": "#61c2fe",
+        "bracket2": "#a7c65a",
+        "bracket3": "#ff93a0",
+        "variable": "#e1eae5",
+        "comment": "#808984",
+        "punctuation": "#9ea7a2"
+      },
+      "terminal": {
+        "black": "#060707",
+        "red": "#f47b74",
+        "green": "#53be70",
+        "yellow": "#ce9c0f",
+        "blue": "#62a7fd",
+        "magenta": "#ce83de",
+        "cyan": "#14bbc2",
+        "white": "#e1eae5",
+        "brightBlack": "#6c746f",
+        "brightRed": "#fdb5af",
+        "brightGreen": "#8fe1a1",
+        "brightYellow": "#eec469",
+        "brightBlue": "#a8ceff",
+        "brightMagenta": "#edb1fb",
+        "brightCyan": "#54e2e9",
+        "brightWhite": "#ffffff"
+      }
+    },
+    "light": {
+      "surface": {
+        "base": "#f7fbf9",
+        "raised": "#f3f7f5",
+        "sunken": "#edf1ef",
+        "border": "#d6dad8",
+        "hover": "#e8ecea",
+        "selection": "#c1e9d5"
+      },
+      "text": {
+        "primary": "#161c19",
+        "muted": "#58605c",
+        "subtle": "#89928d"
+      },
+      "accent": {
+        "base": "#0fa474",
+        "onAccent": "#040e09"
+      },
+      "status": {
+        "success": "#087736",
+        "warning": "#7d5e07",
+        "error": "#a43b38",
+        "info": "#2063b0"
+      },
+      "diff": {
+        "addedBg": "#d9f3dd",
+        "removedBg": "#ffe4e1",
+        "addedText": "#015e28",
+        "removedText": "#862726"
+      },
+      "syntax": {
+        "keyword": "#6f6500",
+        "storage": "#a43d29",
+        "string": "#4b5ab2",
+        "function": "#0b7552",
+        "type": "#973c78",
+        "property": "#8e530a",
+        "number": "#017179",
+        "bracket1": "#036b9a",
+        "bracket2": "#576e07",
+        "bracket3": "#a3394c",
+        "variable": "#161c19",
+        "comment": "#666e69",
+        "punctuation": "#58605c"
+      },
+      "terminal": {
+        "black": "#161c19",
+        "red": "#a83634",
+        "green": "#087736",
+        "yellow": "#7d5e07",
+        "blue": "#1762b6",
+        "magenta": "#874197",
+        "cyan": "#007176",
+        "white": "#d6dad8",
+        "brightBlack": "#89928d",
+        "brightRed": "#bd615b",
+        "brightGreen": "#439458",
+        "brightYellow": "#a1790c",
+        "brightBlue": "#4c82c6",
+        "brightMagenta": "#a067ac",
+        "brightCyan": "#0d9298",
+        "brightWhite": "#f7fbf9"
+      }
+    }
+  }
+}

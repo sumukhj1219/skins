@@ -1,0 +1,136 @@
+{
+  "id": "claude",
+  "name": "Claude",
+  "inspiredBy": "Claude",
+  "category": "brand",
+  "variants": {
+    "dark": {
+      "surface": {
+        "base": "#262624",
+        "raised": "#30302e",
+        "sunken": "#1f1e1d",
+        "border": "#3e3e38",
+        "hover": "#353530",
+        "selection": "#4a3a30"
+      },
+      "text": {
+        "primary": "#faf9f5",
+        "muted": "#b7b5a9",
+        "subtle": "#85837a"
+      },
+      "accent": {
+        "base": "#d97757",
+        "onAccent": "#1f1e1d"
+      },
+      "status": {
+        "success": "#a3cf86",
+        "warning": "#e6c07b",
+        "error": "#f0907f",
+        "info": "#8fb0e0"
+      },
+      "diff": {
+        "addedBg": "#2b3a24",
+        "removedBg": "#43261f",
+        "addedText": "#b5dc9a",
+        "removedText": "#f5a896"
+      },
+      "syntax": {
+        "keyword": "#e8957a",
+        "storage": "#e0a56b",
+        "string": "#b5c98a",
+        "function": "#e6c07b",
+        "type": "#8fb0e0",
+        "variable": "#faf9f5",
+        "property": "#c9a3e0",
+        "number": "#e6a06b",
+        "comment": "#a09e94",
+        "punctuation": "#b7b5a9",
+        "bracket1": "#e6c07b",
+        "bracket2": "#c9a3e0",
+        "bracket3": "#8fb0e0"
+      },
+      "terminal": {
+        "black": "#1f1e1d",
+        "red": "#e5675f",
+        "green": "#a3cf86",
+        "yellow": "#e6c07b",
+        "blue": "#8fb0e0",
+        "magenta": "#c9a3e0",
+        "cyan": "#8ccfc4",
+        "white": "#faf9f5",
+        "brightBlack": "#85837a",
+        "brightRed": "#f09a86",
+        "brightGreen": "#bfe0a8",
+        "brightYellow": "#f0d49e",
+        "brightBlue": "#b3cbed",
+        "brightMagenta": "#dcc2ec",
+        "brightCyan": "#b0e0d8",
+        "brightWhite": "#ffffff"
+      }
+    },
+    "light": {
+      "surface": {
+        "base": "#faf9f5",
+        "raised": "#f5f4ed",
+        "sunken": "#f0eee6",
+        "border": "#e0ddd1",
+        "hover": "#efede4",
+        "selection": "#f3dccf"
+      },
+      "text": {
+        "primary": "#1f1e1d",
+        "muted": "#5e5d59",
+        "subtle": "#8a8880"
+      },
+      "accent": {
+        "base": "#b3532f",
+        "onAccent": "#ffffff"
+      },
+      "status": {
+        "success": "#3f6b2e",
+        "warning": "#8a5a00",
+        "error": "#a33a2a",
+        "info": "#2f5f94"
+      },
+      "diff": {
+        "addedBg": "#e4efd9",
+        "removedBg": "#f8e0d8",
+        "addedText": "#3a6129",
+        "removedText": "#953426"
+      },
+      "syntax": {
+        "keyword": "#a84a2a",
+        "storage": "#a8502f",
+        "string": "#4f6b28",
+        "function": "#7f5300",
+        "type": "#2f5f94",
+        "variable": "#1f1e1d",
+        "property": "#74459a",
+        "number": "#9a5218",
+        "comment": "#6e6c66",
+        "punctuation": "#5e5d59",
+        "bracket1": "#7f5300",
+        "bracket2": "#74459a",
+        "bracket3": "#2f5f94"
+      },
+      "terminal": {
+        "black": "#1f1e1d",
+        "red": "#a33a2a",
+        "green": "#3f6b2e",
+        "yellow": "#8a5a00",
+        "blue": "#2f5f94",
+        "magenta": "#74459a",
+        "cyan": "#2a7068",
+        "white": "#e0ddd1",
+        "brightBlack": "#5e5d59",
+        "brightRed": "#c96442",
+        "brightGreen": "#4d7c3a",
+        "brightYellow": "#a85a1c",
+        "brightBlue": "#3a6ea5",
+        "brightMagenta": "#8d5bb3",
+        "brightCyan": "#34857b",
+        "brightWhite": "#faf9f5"
+      }
+    }
+  }
+}
