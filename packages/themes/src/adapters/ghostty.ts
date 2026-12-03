@@ -1,6 +1,5 @@
 import { names, tokens, type Adapter } from "./types.ts";
 
-/** The 16 ANSI colors in palette order (0–15). */
 const ansi = [
   "black", "red", "green", "yellow", "blue", "magenta", "cyan", "white",
   "brightBlack", "brightRed", "brightGreen", "brightYellow",

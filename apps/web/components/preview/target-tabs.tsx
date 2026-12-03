@@ -1,7 +1,15 @@
 "use client";
 
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { badgeVariants } from "@/components/ui/badge";
+import { cn } from "@/lib/cn";
 
 export type TargetPanel = { id: string; label: string; content: ReactNode };
 
@@ -19,12 +27,13 @@ export function TargetTabs({
   panels: TargetPanel[];
   active: string;
   onChange: (id: string) => void;
-  /** Extra controls at the end of the tab row (e.g. the mode toggle). */
   trailing?: ReactNode;
-  /** A line under the tab row (e.g. install instructions). */
   footer?: ReactNode;
 }) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
+  const activeIndex = panels.findIndex((p) => p.id === active);
+  const pill = usePill(listRef, tabRefs, activeIndex);
 
   function onKeyDown(event: KeyboardEvent, index: number) {
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
@@ -39,7 +48,24 @@ export function TargetTabs({
     <div className="flex w-full flex-col items-center gap-8">
       <div className="flex flex-col items-center gap-4">
       <div className="flex flex-wrap items-center justify-center gap-2">
-      <div role="tablist" aria-label="Preview target" className="contents">
+      <div
+        ref={listRef}
+        role="tablist"
+        aria-label="Preview target"
+        className="relative flex flex-wrap items-center justify-center gap-2"
+      >
+        {/* One highlight that slides to the selected tab. */}
+        {pill && (
+          <span
+            aria-hidden
+            className={cn(
+              "absolute top-0 left-0 rounded-sm bg-badge",
+              pill.animate &&
+                "transition-[transform,width,height] duration-300 ease-out-quint",
+            )}
+            style={pill.style}
+          />
+        )}
         {panels.map((panel, i) => {
           const selected = panel.id === active;
           return (
@@ -56,7 +82,11 @@ export function TargetTabs({
               tabIndex={selected ? 0 : -1}
               onClick={() => onChange(panel.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={badgeVariants({ selected })}
+              className={cn(
+                badgeVariants({ selected: selected && !pill }),
+                "relative",
+                selected && "text-foreground hover:bg-transparent",
+              )}
             >
               {panel.label}
             </button>
@@ -75,6 +105,7 @@ export function TargetTabs({
           role="tabpanel"
           aria-labelledby={`tab-${panel.id}`}
           hidden={panel.id !== active}
+          data-preview
           className="h-[720px] w-full"
         >
           {panel.content}
@@ -82,4 +113,40 @@ export function TargetTabs({
       ))}
     </div>
   );
+}
+
+/**
+ * Position of the sliding highlight under the selected tab. Measured before
+ * paint, and again when the tabs resize (e.g. once the font loads). The first
+ * placement doesn't animate, so it never slides in from the corner.
+ */
+function usePill(
+  listRef: React.RefObject<HTMLDivElement | null>,
+  tabRefs: React.RefObject<(HTMLButtonElement | null)[]>,
+  index: number,
+) {
+  const [pill, setPill] = useState<{ style: CSSProperties; animate: boolean } | null>(null);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const measure = () => {
+      const tab = tabRefs.current[index];
+      if (!tab) return;
+      setPill((previous) => ({
+        animate: previous !== null,
+        style: {
+          width: tab.offsetWidth,
+          height: tab.offsetHeight,
+          transform: `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`,
+        },
+      }));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [listRef, tabRefs, index]);
+
+  return pill;
 }

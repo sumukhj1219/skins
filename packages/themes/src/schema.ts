@@ -7,7 +7,6 @@ const color = z
 const group = <K extends string>(keys: readonly K[]) =>
   z.strictObject(Object.fromEntries(keys.map((k) => [k, color])) as Record<K, typeof color>);
 
-/** Every color a theme variant defines. Adapters map these to each tool. */
 export const tokensSchema = z.strictObject({
   surface: group(["base", "raised", "sunken", "border", "hover", "selection"] as const),
   text: group(["primary", "muted", "subtle"] as const),
@@ -49,7 +48,6 @@ export const tokensSchema = z.strictObject({
   ] as const),
 });
 
-/** One theme file: metadata plus a dark and a light variant. */
 export const themeSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/, "Use lowercase letters, digits and dashes"),
   name: z.string().min(1),

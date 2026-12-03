@@ -7,13 +7,7 @@ import { cn } from "@/lib/cn";
 
 type Mode = "dark" | "light";
 
-/**
- * The theme picker: brand badges, then a row of classic editor themes. Brands
- * without a theme yet are dimmed.
- *
- * Has no hooks, so the server can render it as a static fallback and the
- * client version can render it with a selection.
- */
+// No hooks, so the server can render it as the Suspense fallback.
 export function BrandBadges({
   themeIds,
   classics,
@@ -84,13 +78,15 @@ function ThemeOption({
   );
 }
 
-/** A dot split diagonally into the theme's background and accent. */
 function Swatch({ colors: [background, accent] }: { colors: [string, string] }) {
   return (
     <span
       aria-hidden
-      className="size-3.5 shrink-0 rounded-full ring-1 ring-foreground/15"
-      style={{ background: `linear-gradient(135deg, ${background} 50%, ${accent} 50%)` }}
+      className="size-3.5 shrink-0 rounded-full"
+      style={{
+        background: `linear-gradient(135deg, ${background} 50%, ${accent} 50%)`,
+        boxShadow: "inset 0 0 0 1px var(--swatch-edge)",
+      }}
     />
   );
 }

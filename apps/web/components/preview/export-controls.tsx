@@ -5,14 +5,13 @@ import type { Theme, ThemeMode } from "@skins/themes";
 import { adapters, isTarget, type ThemeFile } from "@skins/themes/adapters";
 import { useEffect, useState } from "react";
 import { badgeVariants } from "@/components/ui/badge";
+import { IconSwap } from "@/components/ui/icon-swap";
 import { cn } from "@/lib/cn";
 
-/** The selected theme, converted for the selected tool. */
 export function useThemeFile(theme: Theme, mode: ThemeMode, target: string) {
   return isTarget(target) ? adapters[target](theme, mode) : undefined;
 }
 
-/** Copy and Download buttons for the converted theme file. */
 export function ExportButtons({ file }: { file: ThemeFile }) {
   const [copied, setCopied] = useState(false);
 
@@ -45,7 +44,7 @@ export function ExportButtons({ file }: { file: ThemeFile }) {
   return (
     <>
       <button type="button" onClick={copy} className={button} aria-live="polite">
-        {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+        <IconSwap show={copied ? "b" : "a"} a={<CopyIcon size={16} />} b={<CheckIcon size={16} />} />
         {copied ? "Copied" : "Copy"}
       </button>
       <button type="button" onClick={download} className={button} title={file.filename}>
@@ -56,7 +55,6 @@ export function ExportButtons({ file }: { file: ThemeFile }) {
   );
 }
 
-/** One line on where the file goes and how to turn it on. */
 export function InstallHint({ file }: { file: ThemeFile }) {
   const { path, then } = file.install;
   return (

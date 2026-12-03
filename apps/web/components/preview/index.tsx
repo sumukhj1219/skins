@@ -15,11 +15,6 @@ const panels: TargetPanel[] = [
   { id: "codex-cli", label: "Codex CLI", content: <CodexCliPreview /> },
 ];
 
-/**
- * Theme controls plus the themed preview. The selection comes from the URL,
- * so this region renders behind a Suspense boundary while the rest of the
- * page stays static.
- */
 export function PreviewSection() {
   return (
     <section
@@ -33,7 +28,6 @@ export function PreviewSection() {
   );
 }
 
-/** Reserves the studio's space so the page doesn't jump while it loads. */
 function PreviewSkeleton() {
   return (
     <div aria-hidden className="flex flex-col items-center gap-8">

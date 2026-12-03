@@ -142,7 +142,6 @@ function variant(seed: Seed, dark: boolean): ThemeTokens {
   const tint = seed.mono ? 0 : 0.012;
   const h = brand.h;
 
-  // Surfaces
   const base = dark
     ? (seed.darkBase ?? lch(0.19, tint, h))
     : (seed.lightBase ?? lch(0.985, tint * 0.5, h));
@@ -167,7 +166,6 @@ function variant(seed: Seed, dark: boolean): ThemeTokens {
       };
   const backgrounds = [surface.base, surface.raised, surface.sunken];
 
-  // Text
   const text = {
     primary: readable(lch(dark ? 0.93 : 0.22, tint, h), backgrounds, dark),
     muted: readable(lch(dark ? 0.72 : 0.48, tint, h), backgrounds, dark),

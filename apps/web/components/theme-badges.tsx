@@ -4,7 +4,6 @@ import { BrandBadges } from "@/components/brand-badges";
 import { select, useSelectedMode, useSelectedTheme } from "@/components/preview/selection";
 import type { ClassicBadge } from "@/lib/classics";
 
-/** The theme picker wired to the theme and mode in the URL. */
 export function ThemeBadges({
   themeIds,
   classics,

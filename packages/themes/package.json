@@ -10,7 +10,8 @@
   "scripts": {
     "check": "node src/check.ts",
     "derive": "node scripts/derive.ts",
-    "test": "node scripts/test-adapters.ts"
+    "test": "node scripts/test-adapters.ts",
+    "typecheck": "tsc -p ."
   },
   "dependencies": {
     "zod": "^4.6.7"
@@ -18,5 +19,6 @@
   "devDependencies": {
     "@types/node": "^20.19.43",
     "typescript": "^5.9.3"
-  }
+  },
+  "license": "MIT"
 }

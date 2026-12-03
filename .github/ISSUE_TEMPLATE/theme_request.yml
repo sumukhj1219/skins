@@ -1,0 +1,14 @@
+name: Theme request
+description: Suggest a brand or classic theme
+labels: [theme]
+body:
+  - type: input
+    attributes:
+      label: Theme
+      description: The brand or classic theme, with a link.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Colors
+      description: The signature colors or palette, and for classics, the license.

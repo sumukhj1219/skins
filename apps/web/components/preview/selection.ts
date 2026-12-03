@@ -14,13 +14,11 @@ export function select(key: SelectionKey, value: string) {
   window.history.replaceState(null, "", `?${next}`);
 }
 
-/** The selected theme id from the URL, or the fallback if it isn't valid. */
 export function useSelectedTheme(themeIds: string[]) {
   const id = useSearchParams().get("theme");
   return id && themeIds.includes(id) ? id : themeIds[0];
 }
 
-/** The selected preview mode from the URL; dark unless it says light. */
 export function useSelectedMode(): "dark" | "light" {
   return useSearchParams().get("mode") === "light" ? "light" : "dark";
 }

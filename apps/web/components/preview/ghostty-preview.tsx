@@ -2,11 +2,6 @@ import type { ReactNode } from "react";
 import { Blank, Cursor, Row } from "./terminal-parts";
 import { WindowFrame } from "./window-frame";
 
-/**
- * Ghostty running a shell: a git and test session that uses most of the 16
- * ANSI colors. Ghostty's defaults: JetBrains Mono, and a title bar drawn in
- * the terminal background.
- */
 export function GhosttyPreview() {
   return (
     <WindowFrame title="~/projects/api-gateway" seamless>
@@ -93,12 +88,10 @@ const colors = {
   gray: "text-(--p-terminal-brightBlack)",
 };
 
-/** Text in one of the terminal's ANSI colors. */
 function C({ c, children }: { c: keyof typeof colors; children: ReactNode }) {
   return <span className={colors[c]}>{children}</span>;
 }
 
-/** A two-line prompt in the style of Starship: directory and branch, then ❯. */
 function Prompt() {
   return (
     <Row>
@@ -118,7 +111,6 @@ function Command({ children }: { children: ReactNode }) {
   );
 }
 
-/** A passing test file in Vitest's output. */
 function Passed({ file, tests, ms }: { file: string; tests: number; ms: number }) {
   return (
     <Row>

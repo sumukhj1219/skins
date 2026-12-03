@@ -6,7 +6,6 @@ import type { Adapter } from "./types.ts";
 
 export type { Adapter, ThemeFile } from "./types.ts";
 
-/** Converters from a Skins theme to each tool's own theme file. */
 export const adapters = {
   "t3-code": t3Code,
   "claude-code": claudeCode,

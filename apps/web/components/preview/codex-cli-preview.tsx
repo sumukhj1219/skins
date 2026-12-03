@@ -23,7 +23,6 @@ export function CodexCliPreview() {
   return (
     <WindowFrame title="codex — ~/projects/api-gateway">
       <div className="flex h-full flex-col px-[1ch] pt-2 pb-1 font-mono text-[13px] leading-[19px]">
-        {/* Scrollback: anchored to the bottom like a real terminal. */}
         <div className="flex min-h-0 flex-1 flex-col justify-end overflow-hidden">
           <Box
             width={56}
@@ -81,7 +80,6 @@ export function CodexCliPreview() {
           <Blank />
         </div>
 
-        {/* Composer */}
         <div className="shrink-0 bg-(--p-surface-raised) py-[19px]">
           <Row>
             <span className="text-(--p-terminal-cyan)">›</span> <Cursor />
@@ -99,7 +97,6 @@ export function CodexCliPreview() {
 
 type Segment = [text: string, className: string];
 
-/** A rounded box drawn with box-drawing characters, padded to `width`. */
 function Box({ width, lines }: { width: number; lines: Segment[][] }) {
   const border = "text-(--p-text-subtle)";
   return (
@@ -125,7 +122,6 @@ function Box({ width, lines }: { width: number; lines: Segment[][] }) {
   );
 }
 
-/** The user's message: "› text" on a tinted full-width row. */
 function Prompt({ children }: { children: ReactNode }) {
   return (
     <div className="shrink-0 bg-(--p-surface-raised) py-[19px]">
@@ -136,7 +132,6 @@ function Prompt({ children }: { children: ReactNode }) {
   );
 }
 
-/** "• text": a message or a finished step; wrapped lines hang under the text. */
 function Item({
   done = false,
   title,
@@ -164,7 +159,6 @@ function Item({
   );
 }
 
-/** "└ text": a detail line under a step. */
 function Tree({ last = false, children }: { last?: boolean; children: ReactNode }) {
   return (
     <p className="flex">

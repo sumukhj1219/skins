@@ -1,12 +1,11 @@
 import { GithubLogoIcon, XLogoIcon } from "@phosphor-icons/react/ssr";
 import { SiteThemeToggle } from "@/components/site-theme-toggle";
-import { navButton } from "@/components/ui/nav-button";
+import { navButton } from "@/components/ui/badge";
 import { getStarCount } from "@/lib/github";
 import { repoUrl, xUrl } from "@/lib/site";
 
 const compact = new Intl.NumberFormat("en", { notation: "compact" });
 
-/** Top bar, aligned right: GitHub with its star count, X, and the site theme switch. */
 export async function Navbar() {
   const stars = await getStarCount();
   return (

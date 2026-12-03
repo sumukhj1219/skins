@@ -63,7 +63,6 @@ const subagents: { task: string; agent: Agent; time: string }[] = [
   { task: "Auth middleware", agent: "claude", time: "25s" },
 ];
 
-/** T3 Code: thread sidebar, conversation with subagents, composer, git panel. */
 export function T3CodePreview() {
   return (
     <WindowFrame title="T3 Code">
@@ -300,7 +299,6 @@ function Composer() {
   );
 }
 
-/** Floating repo panel: workspace, git actions and the subagent lineage. */
 function GitPanel() {
   const rows: { icon: Icon; label: string; trailing?: ReactNode }[] = [
     { icon: ArrowSquareOutIcon, label: "Open in editor", trailing: <CaretDownIcon size={11} /> },

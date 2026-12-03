@@ -6,6 +6,17 @@
     "dev": "pnpm --filter @skins/web dev",
     "build": "pnpm --filter @skins/web build",
     "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @skins/themes test",
     "check:themes": "pnpm --filter @skins/themes check"
+  },
+  "description": "Color themes for Claude Code, Codex CLI, T3 Code and Ghostty.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sumukhj1219/skins.git"
+  },
+  "engines": {
+    "node": ">=26"
   }
 }

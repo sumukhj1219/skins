@@ -8,12 +8,6 @@ import { ExportButtons, InstallHint, useThemeFile } from "./export-controls";
 import { ModeToggle } from "./theme-controls";
 import { themeVars } from "./theme";
 
-/**
- * Target tabs with the mode toggle and export buttons, and the themed
- * preview. The theme is
- * picked from the brand badges; everything lives in the URL
- * (?theme=supabase&mode=dark&app=claude-code).
- */
 export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: TargetPanel[] }) {
   const params = useSearchParams();
   const themeId = useSelectedTheme(themes.map((t) => t.id));
@@ -23,7 +17,7 @@ export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: Tar
   const file = useThemeFile(theme, mode, app);
 
   return (
-    <div className="w-full" style={themeVars(theme.variants[mode])}>
+    <div className="w-full" data-mode={mode} style={themeVars(theme.variants[mode])}>
       <TargetTabs
         panels={panels}
         active={app}

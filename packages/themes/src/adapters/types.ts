@@ -15,7 +15,6 @@ export type ThemeFile = {
 
 export type Adapter = (theme: Theme, mode: ThemeMode) => ThemeFile;
 
-/** Shared naming: "skins-dracula-dark" and "Skins Dracula Dark". */
 export function names(theme: Theme, mode: ThemeMode) {
   const label = mode === "dark" ? "Dark" : "Light";
   return { slug: `skins-${theme.id}-${mode}`, title: `Skins ${theme.name} ${label}` };

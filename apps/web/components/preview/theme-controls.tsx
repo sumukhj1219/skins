@@ -3,6 +3,7 @@
 import { MoonIcon, SunIcon } from "@phosphor-icons/react";
 import type { ThemeMode } from "@skins/themes";
 import { badgeVariants } from "@/components/ui/badge";
+import { IconSwap } from "@/components/ui/icon-swap";
 import { cn } from "@/lib/cn";
 
 /**
@@ -17,7 +18,6 @@ export function ModeToggle({
   onChange: (mode: ThemeMode) => void;
 }) {
   const next: ThemeMode = mode === "dark" ? "light" : "dark";
-  const ModeIcon = mode === "dark" ? MoonIcon : SunIcon;
   return (
     <button
       type="button"
@@ -26,7 +26,7 @@ export function ModeToggle({
       title={`Switch to ${next} mode`}
       className={cn(badgeVariants(), "h-9 px-3")}
     >
-      <ModeIcon size={16} />
+      <IconSwap show={mode === "dark" ? "a" : "b"} a={<MoonIcon size={16} />} b={<SunIcon size={16} />} />
     </button>
   );
 }

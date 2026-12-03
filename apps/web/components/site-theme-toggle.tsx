@@ -1,10 +1,9 @@
 "use client";
 
 import { CircleHalfIcon } from "@phosphor-icons/react";
-import { navButton } from "@/components/ui/nav-button";
+import { navButton } from "@/components/ui/badge";
 import { siteThemeKey } from "@/lib/site";
 
-/** Switches the site between light and dark and remembers the choice. */
 export function SiteThemeToggle() {
   function toggle() {
     const dark = document.documentElement.classList.toggle("dark");
@@ -21,7 +20,11 @@ export function SiteThemeToggle() {
       title="Toggle dark mode"
       className={navButton({ square: true })}
     >
-      <CircleHalfIcon size={18} weight="fill" />
+      <CircleHalfIcon
+        size={18}
+        weight="fill"
+        className="transition-transform duration-500 ease-out-quint dark:rotate-180"
+      />
     </button>
   );
 }

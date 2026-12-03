@@ -28,14 +28,9 @@ import {
 
 export type Brand = {
   icon: SimpleIcon;
-  /** The id of this brand's theme in @skins/themes. */
   theme: string;
 };
 
-/**
- * Developer and infrastructure brands shown on the landing page; each badge
- * picks its theme. Logos come from Simple Icons.
- */
 export const brands: Brand[] = [
   { icon: siSupabase, theme: "supabase" },
   { icon: siVercel, theme: "vercel" },

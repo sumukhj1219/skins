@@ -4,10 +4,6 @@ import { CodeLine, migratedAuthTs, lineText } from "./code-sample";
 import { Blank, Cursor, DiffRow, Row } from "./terminal-parts";
 import { WindowFrame } from "./window-frame";
 
-/**
- * The edit to auth.ts as [line number, sign, row of migratedAuthTs]. Removed
- * lines come before the lines that replace them, as Claude Code shows them.
- */
 const authDiff: [number, " " | "+" | "-", number][] = [
   [1, " ", 0],
   [2, "-", 1],
@@ -25,15 +21,10 @@ const authDiff: [number, " " | "+" | "-", number][] = [
   [11, " ", 13],
 ];
 
-/**
- * Claude Code CLI on a terminal character grid: every row is one line tall,
- * blank lines separate blocks, and older output scrolls off the top.
- */
 export function ClaudeCodePreview() {
   return (
     <WindowFrame title="claude — ~/projects/api-gateway">
       <div className="flex h-full flex-col px-[1ch] pt-2 pb-1 font-mono text-[13px] leading-[19px]">
-        {/* Scrollback: anchored to the bottom like a real terminal. */}
         <div className="flex min-h-0 flex-1 flex-col justify-end overflow-hidden">
           <ToolCall name="Update" args="src/middleware/auth.ts" />
           <Result>
@@ -102,7 +93,6 @@ export function ClaudeCodePreview() {
           ✔ Update installed · /restart to apply
         </Row>
 
-        {/* Prompt */}
         <div className="shrink-0 border-y border-(--p-text-subtle)">
           <Row>
             ❯ <Cursor />
@@ -117,7 +107,6 @@ export function ClaudeCodePreview() {
   );
 }
 
-/** "● Name(args)": a tool call, with a success dot. */
 function ToolCall({ name, args }: { name: string; args: string }) {
   return (
     <Row>
@@ -126,7 +115,6 @@ function ToolCall({ name, args }: { name: string; args: string }) {
   );
 }
 
-/** "  ⎿  ...": a tool result, hanging under its call. */
 function Result({ muted = false, children }: { muted?: boolean; children: ReactNode }) {
   return (
     <p className={cn("flex shrink-0 pl-[2ch]", muted && "text-(--p-text-muted)")}>
@@ -136,7 +124,6 @@ function Result({ muted = false, children }: { muted?: boolean; children: ReactN
   );
 }
 
-/** "● ...": a message from Claude; wrapped lines hang under the text. */
 function Bullet({ children }: { children: ReactNode }) {
   return (
     <p className="flex shrink-0">

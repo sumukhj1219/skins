@@ -1,12 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/**
- * One row of a terminal diff, laid out on the character grid: a 4-column line
- * number, the sign, then the code. Changed rows get a full-width background.
- * Removed rows are plain text, as in Claude Code; context and added rows keep
- * their syntax colors.
- */
 export function DiffRow({
   line,
   sign,
@@ -51,7 +45,6 @@ export function DiffRow({
 /** Row height of the terminal grid; matches leading-[19px] on the container. */
 export const ROW = "h-[19px]";
 
-/** One terminal row, optionally indented by whole characters. */
 export function Row({
   indent = 0,
   className,
@@ -68,12 +61,10 @@ export function Row({
   );
 }
 
-/** An empty row, used to separate blocks. */
 export function Blank() {
   return <p className={cn(ROW, "shrink-0")} aria-hidden />;
 }
 
-/** A block cursor. */
 export function Cursor() {
   return (
     <span className="inline-block h-[15px] w-[1ch] translate-y-[3px] bg-(--p-text-primary)" />

@@ -4,7 +4,6 @@ import { names, tokens, type Adapter } from "./types.ts";
 const xml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** TextMate scopes for each syntax token. */
 const scopes: [name: string, scope: string, color: (t: ThemeTokens) => string][] = [
   ["Comment", "comment, punctuation.definition.comment", (t) => t.syntax.comment],
   ["String", "string, markup.inline.raw", (t) => t.syntax.string],

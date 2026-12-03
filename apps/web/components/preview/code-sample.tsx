@@ -1,7 +1,3 @@
-/**
- * Hand-tokenized code samples for the previews' diffs and code. Colors come
- * from the preview theme's syntax tokens.
- */
 export type TokenKind =
   | "keyword"
   | "storage"
@@ -33,7 +29,6 @@ const b1 = (x: string): Token => ["bracket1", x];
 const b2 = (x: string): Token => ["bracket2", x];
 const b3 = (x: string): Token => ["bracket3", x];
 
-/** Express auth middleware before the auth-core v2 migration. */
 export const authTs: CodeLines = [
   [kw("import"), p(" "), st("type"), p(" "), b1("{"), p(" "), ty("Request"), p(", "), ty("Response"), p(", "), ty("NextFunction"), p(" "), b1("}"), p(" "), kw("from"), p(" "), str("'express'")],
   [kw("import"), p(" "), b1("{"), p(" "), v("legacySession"), p(" "), b1("}"), p(" "), kw("from"), p(" "), str("'./session'")],
@@ -47,10 +42,6 @@ export const authTs: CodeLines = [
   [b1("}")],
 ];
 
-/**
- * auth.ts mid-migration: old lines and the lines replacing them, in order, so
- * diffs can pick rows from it.
- */
 export const migratedAuthTs: CodeLines = [
   authTs[0],
   authTs[1],
@@ -68,7 +59,6 @@ export const migratedAuthTs: CodeLines = [
   authTs[9],
 ];
 
-/** orders.ts, migrated by Codex: [old, new] pairs for the changed lines. */
 export const ordersTs = {
   context: [
     [kw("export"), p(" "), st("async"), p(" "), st("function"), p(" "), fn("listOrders"), b1("("), v("req"), p(": "), ty("Request"), p(", "), v("res"), p(": "), ty("Response"), b1(")"), p(" "), b1("{")],
@@ -116,5 +106,4 @@ export function CodeLine({ tokens }: { tokens: Token[] }) {
   );
 }
 
-/** A line's plain text, for rows drawn without syntax colors. */
 export const lineText = (tokens: Token[]) => tokens.map(([, text]) => text).join("");
