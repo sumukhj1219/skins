@@ -55,7 +55,7 @@ export function llmsTxt() {
 
   return `# Skins
 
-> Color themes for Claude Code, Codex CLI, T3 Code and Ghostty, inspired by developer brands and classic editor themes. Every theme has a dark and a light variant and passes WCAG AA contrast. Themes are unofficial and not affiliated with the brands that inspired them.
+> Themes for Claude Code, Codex CLI, T3 Code and Ghostty, inspired by developer brands and classic editor themes. Every theme has a dark and a light variant and passes WCAG AA contrast. Themes are unofficial and not affiliated with the brands that inspired them.
 
 Preview themes at ${siteUrl}/?theme=<theme>&mode=<dark|light>&app=<tool>.
 

@@ -69,7 +69,7 @@ export function Footer() {
             Skins
           </Link>
           <p className="max-w-xs leading-relaxed text-muted">
-            Color themes for Claude Code, Codex CLI, T3 Code and Ghostty. Free
+            Themes for Claude Code, Codex CLI, T3 Code and Ghostty. Free
             and open source.
           </p>
         </div>

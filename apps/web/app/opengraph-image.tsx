@@ -5,7 +5,7 @@ import { LogoMarkOg } from "@/components/logo-mark-og";
 import { siteName } from "@/lib/site";
 import { siteColors } from "@/lib/site-colors";
 
-export const alt = "Skins: themes for Claude Code, Codex CLI, T3 Code and Ghostty";
+export const alt = "Skins: Themes for Claude Code, Codex CLI, T3 Code and Ghostty";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

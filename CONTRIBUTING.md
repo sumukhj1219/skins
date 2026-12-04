@@ -24,7 +24,7 @@ CI runs the same checks.
 Every theme is one JSON file in `packages/themes/themes/`, with a `dark` and a `light` variant. The format is defined in `packages/themes/src/schema.ts`.
 
 1. **Brand theme:** add a seed (id, name, brand color) to `seeds` in `packages/themes/scripts/derive.ts`, then run `pnpm --filter @skins/themes derive`. You can then fine-tune the generated JSON by hand.
-   **Classic theme:** add its published palette to `classics` in the same script. Only add themes whose license allows it, and credit them in the README.
+   **Classic theme:** add its published palette to `classics` in the same script. Only add themes whose license allows it, and credit them in [CREDITS.md](CREDITS.md).
 2. Register the file in `packages/themes/src/index.ts`.
 3. For a brand, add its badge to `apps/web/lib/brands.ts` (logos come from Simple Icons).
 4. Run `pnpm check:themes`. Every text color must reach a 4.5:1 contrast ratio on every surface it sits on.

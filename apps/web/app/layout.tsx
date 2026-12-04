@@ -10,6 +10,7 @@ import {
   siteUrl,
 } from "@/lib/site";
 import { siteColors } from "@/lib/site-colors";
+import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import "./globals.css";
 
 const inter = Inter({
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <SmoothScroll />
         {children}
       </body>
     </html>

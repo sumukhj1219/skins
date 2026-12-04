@@ -9,10 +9,10 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://skins.sumuk
 
 export const siteName = "Skins";
 
-export const siteTitle = "Skins: themes for Claude Code, Codex CLI, T3 Code and Ghostty";
+export const siteTitle = "Skins: Themes for Claude Code, Codex CLI, T3 Code and Ghostty";
 
 export const siteDescription =
-  "Color themes for Claude Code, Codex CLI, T3 Code and Ghostty, inspired by the dev tools you build with and the classic editor themes you love. Preview them live, then copy or download.";
+  "Themes for Claude Code, Codex CLI, T3 Code and Ghostty, inspired by the dev tools you build with and the classic editor themes you love. Preview them live, then copy or download.";
 
 export const siteKeywords = [
   "Claude Code theme",

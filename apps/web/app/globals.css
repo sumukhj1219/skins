@@ -90,3 +90,29 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* The thinnest usable scrollbar: a 4px thumb in the line color, no track.
+   Chromium and Safari take the ::-webkit-scrollbar rules (setting
+   scrollbar-width there would override them with the wider "thin"), and
+   Firefox, which has no such pseudo-elements, falls back to "thin". */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #333 transparent;
+  }
+}

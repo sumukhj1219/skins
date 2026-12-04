@@ -10,7 +10,7 @@
     "test": "pnpm --filter @skins/themes test",
     "check:themes": "pnpm --filter @skins/themes check"
   },
-  "description": "Color themes for Claude Code, Codex CLI, T3 Code and Ghostty.",
+  "description": "Themes for Claude Code, Codex CLI, T3 Code and Ghostty.",
   "license": "MIT",
   "repository": {
     "type": "git",
