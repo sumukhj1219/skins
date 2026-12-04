@@ -18,14 +18,14 @@ export function SiteWaves({ fade }: { fade: "top" | "bottom" }) {
       )}
     >
       <LineWaves
-        color1="#a3a3a3"
-        color2="#6b6b6b"
-        color3="#a3a3a3"
-        brightness={0.45}
-        opacity={0.6}
+        color1="#7a7a7a"
+        color2="#4a4a4a"
+        color3="#7a7a7a"
+        brightness={0.3}
+        opacity={0.45}
         lineCount={60}
         lineWidth={1}
-        glow={0.4}
+        glow={0.25}
         speed={0.25}
         edgeFade={0.3}
         clickRipple={false}

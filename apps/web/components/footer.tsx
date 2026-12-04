@@ -3,6 +3,7 @@ import {
   GithubLogoIcon,
   XLogoIcon,
 } from "@phosphor-icons/react/ssr";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteWaves } from "@/components/backgrounds/site-waves";
 import { Divider } from "@/components/frame";
@@ -16,8 +17,8 @@ const groups: { title: string; links: FooterLink[] }[] = [
   {
     title: "Explore",
     links: [
-      { label: "Themes", href: "#themes" },
-      { label: "Live preview", href: "#preview" },
+      { label: "Themes", href: "/#themes" },
+      { label: "Live preview", href: "/#preview" },
       { label: "llms.txt", href: "/llms.txt" },
     ],
   },
@@ -60,13 +61,13 @@ export function Footer() {
       <Divider />
       <div className="grid gap-10 px-6 py-16 lg:grid-cols-[1.6fr_3fr]">
         <div className="flex flex-col items-start gap-4">
-          <a
-            href="#"
+          <Link
+            href="/"
             className="flex items-center gap-2 text-base font-semibold tracking-tight"
           >
             <Logo className="h-[1.1rem]" />
             Skins
-          </a>
+          </Link>
           <p className="max-w-xs leading-relaxed text-muted">
             Color themes for Claude Code, Codex CLI, T3 Code and Ghostty. Free
             and open source.
@@ -132,12 +133,18 @@ function FooterAnchor({
   children: ReactNode;
 }) {
   const external = isExternal(href);
+  const className =
+    "group inline-flex items-center gap-1 text-muted transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none";
+  // Site pages go through Link; files (llms.txt) and other sites stay plain links.
+  if (!external && !/\.[a-z]+$/.test(href)) {
+    return (
+      <Link href={href} className={className}>
+        {children}
+      </Link>
+    );
+  }
   return (
-    <a
-      href={href}
-      {...(external && { target: "_blank", rel: "noreferrer" })}
-      className="group inline-flex items-center gap-1 text-muted transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
-    >
+    <a href={href} {...(external && { target: "_blank", rel: "noreferrer" })} className={className}>
       {children}
       {external && (
         <ArrowUpRightIcon

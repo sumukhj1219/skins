@@ -24,7 +24,9 @@ export function badgeVariants({
 
 export function navButton({ square = false }: { square?: boolean } = {}) {
   return cn(
-    "inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-badge text-sm text-muted shadow-badge hover:text-foreground hover:brightness-110 active:shadow-badge-pressed",
+    // No fill, outline or shadow at rest, so it sits flush on the page; a
+    // faint fill appears only on hover.
+    "inline-flex h-9 items-center justify-center gap-2 rounded-lg text-sm text-muted hover:bg-badge hover:text-foreground",
     motion,
     square ? "w-9" : "px-3",
   );

@@ -1,5 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import {
+  repoUrl,
+  xHandle,
+  siteDescription,
+  siteKeywords,
+  siteName,
+  siteTitle,
+  siteUrl,
+} from "@/lib/site";
+import { siteColors } from "@/lib/site-colors";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,9 +18,39 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Skins",
-  description:
-    "Themes for Claude Code, Codex CLI and T3 Code, inspired by dev brands and classic editor themes.",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteTitle, template: `%s · ${siteName}` },
+  description: siteDescription,
+  applicationName: siteName,
+  keywords: siteKeywords,
+  authors: [{ name: "Sumukh", url: repoUrl }],
+  creator: "Sumukh",
+  category: "technology",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName,
+    title: siteTitle,
+    description: siteDescription,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: xHandle,
+    title: siteTitle,
+    description: siteDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: siteColors.background,
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

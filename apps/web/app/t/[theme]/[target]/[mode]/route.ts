@@ -25,6 +25,8 @@ export async function GET(_request: Request, { params }: RouteContext<"/t/[theme
     headers: {
       "Content-Type": `${type}; charset=utf-8`,
       "Content-Disposition": `inline; filename="${file.filename}"`,
+      // Raw theme files are for tools and downloads, not search results.
+      "X-Robots-Tag": "noindex",
     },
   });
 }

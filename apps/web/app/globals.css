@@ -21,9 +21,9 @@
 /* Logo bars: four shades stepping from the text color toward the background. */
 :root {
   --logo-1: var(--foreground);
-  --logo-2: color-mix(in oklab, var(--foreground) 72%, var(--background));
-  --logo-3: color-mix(in oklab, var(--foreground) 48%, var(--background));
-  --logo-4: color-mix(in oklab, var(--foreground) 28%, var(--background));
+  --logo-2: color-mix(in oklab, var(--foreground) 62%, var(--background));
+  --logo-3: color-mix(in oklab, var(--foreground) 34%, var(--background));
+  --logo-4: color-mix(in oklab, var(--foreground) 14%, var(--background));
 }
 
 @theme inline {
