@@ -61,14 +61,16 @@ export function ClaudeCodePreview() {
           <Blank />
 
           <Bullet>
-            Done. <Code>auth.ts</Code> now reads the session through <Code>getSession</Code>{" "}
-            from auth-core v2, and I left <Code>RedisSessionStore</Code> alone, as you asked:
+            Done. <Code>auth.ts</Code> now reads the session through <Code>getSession</Code> from
+            auth-core v2, and I left <Code>RedisSessionStore</Code> alone, as you asked:
           </Bullet>
           <Row indent={2}>
             - Swapped <Code>legacySession</Code> for <Code>getSession</Code> and set{" "}
             <Code>req.user</Code>.
           </Row>
-          <Row indent={2}>- orders.ts still reads the cookie session, so it needs the same change.</Row>
+          <Row indent={2}>
+            - orders.ts still reads the cookie session, so it needs the same change.
+          </Row>
           <Row indent={2}>- All 6 middleware tests pass.</Row>
           <Blank />
           <Row indent={2}>
@@ -83,8 +85,8 @@ export function ClaudeCodePreview() {
           <Row className="flex gap-[1ch] text-(--p-text-muted)">
             <span>※</span>
             <span>
-              recap: Migrating api-gateway to auth-core v2. auth.ts is done and tested;
-              orders.ts is next.
+              recap: Migrating api-gateway to auth-core v2. auth.ts is done and tested; orders.ts is
+              next.
             </span>
           </Row>
         </div>

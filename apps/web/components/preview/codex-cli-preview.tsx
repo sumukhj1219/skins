@@ -27,10 +27,22 @@ export function CodexCliPreview() {
           <Box
             width={56}
             lines={[
-              [[">_ ", "text-(--p-text-muted)"], ["OpenAI Codex", ""], [" (v0.x)", "text-(--p-text-muted)"]],
+              [
+                [">_ ", "text-(--p-text-muted)"],
+                ["OpenAI Codex", ""],
+                [" (v0.x)", "text-(--p-text-muted)"],
+              ],
               [],
-              [["model:     ", "text-(--p-text-muted)"], ["gpt-5-codex medium   ", ""], ["/model", "text-(--p-terminal-cyan)"], [" to change", "text-(--p-text-muted)"]],
-              [["directory: ", "text-(--p-text-muted)"], ["~/projects/api-gateway", ""]],
+              [
+                ["model:     ", "text-(--p-text-muted)"],
+                ["gpt-5-codex medium   ", ""],
+                ["/model", "text-(--p-terminal-cyan)"],
+                [" to change", "text-(--p-text-muted)"],
+              ],
+              [
+                ["directory: ", "text-(--p-text-muted)"],
+                ["~/projects/api-gateway", ""],
+              ],
             ]}
           />
           <Blank />
@@ -49,7 +61,8 @@ export function CodexCliPreview() {
           <Blank />
 
           <Item done title="Edited">
-            {" "}src/routes/orders.ts (<span className="text-(--p-terminal-green)">+3</span>{" "}
+            {" "}
+            src/routes/orders.ts (<span className="text-(--p-terminal-green)">+3</span>{" "}
             <span className="text-(--p-terminal-red)">-2</span>)
           </Item>
           <div className="pl-[2ch]">
@@ -62,7 +75,8 @@ export function CodexCliPreview() {
           <Blank />
 
           <Item done title="Ran">
-            {" "}pnpm test src/routes
+            {" "}
+            pnpm test src/routes
             <Tree last>
               <span className="text-(--p-terminal-green)">✓</span> src/routes/orders.test.ts (4
               tests) 22ms
@@ -71,8 +85,8 @@ export function CodexCliPreview() {
           <Blank />
 
           <Item>
-            orders.ts now reads the session through getSession and returns 401 when there&apos;s
-            no user, matching auth.ts. All 4 route tests pass.
+            orders.ts now reads the session through getSession and returns 401 when there&apos;s no
+            user, matching auth.ts. All 4 route tests pass.
           </Item>
           <Blank />
 
@@ -112,8 +126,7 @@ function Box({ width, lines }: { width: number; lines: Segment[][] }) {
                 {text}
               </span>
             ))}
-            {" ".repeat(Math.max(width - 2 - length, 0))}{" "}
-            <span className={border}>│</span>
+            {" ".repeat(Math.max(width - 2 - length, 0))} <span className={border}>│</span>
           </Row>
         );
       })}

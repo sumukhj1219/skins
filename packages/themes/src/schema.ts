@@ -1,13 +1,11 @@
 import { z } from "zod";
 
-const color = z
-  .string()
-  .regex(/^#[0-9a-fA-F]{6}$/, "Use a 6-digit hex color, like #1c1c1c");
+const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a 6-digit hex color, like #1c1c1c");
 
 const group = <K extends string>(keys: readonly K[]) =>
   z.strictObject(Object.fromEntries(keys.map((k) => [k, color])) as Record<K, typeof color>);
 
-export const tokensSchema = z.strictObject({
+const tokensSchema = z.strictObject({
   surface: group(["base", "raised", "sunken", "border", "hover", "selection"] as const),
   text: group(["primary", "muted", "subtle"] as const),
   accent: group(["base", "onAccent"] as const),

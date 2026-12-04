@@ -49,10 +49,34 @@ type Thread = {
 };
 
 const threads: Thread[] = [
-  { project: projects.api, title: "Rate limit per API key", branch: "t3/rate-limit-keys", agent: "claude", age: "7m" },
-  { project: projects.api, title: "Rotate session secrets", branch: "t3/rotate-session-secrets", agent: "codex", age: "29m" },
-  { project: projects.skins, title: "Package themes as VSIX", branch: "t3/vsix-packaging", agent: "claude", age: "1h" },
-  { project: projects.skins, title: "WCAG contrast checks", branch: "main", agent: "gemini", age: "2h" },
+  {
+    project: projects.api,
+    title: "Rate limit per API key",
+    branch: "t3/rate-limit-keys",
+    agent: "claude",
+    age: "7m",
+  },
+  {
+    project: projects.api,
+    title: "Rotate session secrets",
+    branch: "t3/rotate-session-secrets",
+    agent: "codex",
+    age: "29m",
+  },
+  {
+    project: projects.skins,
+    title: "Package themes as VSIX",
+    branch: "t3/vsix-packaging",
+    agent: "claude",
+    age: "1h",
+  },
+  {
+    project: projects.skins,
+    title: "WCAG contrast checks",
+    branch: "main",
+    agent: "gemini",
+    age: "2h",
+  },
   { title: "Clean up Docker images", agent: "claude", done: true },
 ];
 
@@ -230,7 +254,7 @@ function GroupRow({ label, count }: { label: string; count: number }) {
 
 function Conversation() {
   return (
-    <div className="mx-auto flex w-full max-w-[600px] min-h-0 flex-1 flex-col px-4 pt-3">
+    <div className="mx-auto flex min-h-0 w-full max-w-[600px] flex-1 flex-col px-4 pt-3">
       <p className="ml-auto max-w-sm rounded-xl bg-(--p-surface-raised) px-3 py-2">
         Migrate api-gateway to auth-core v2 with 4 subagents
       </p>
@@ -287,7 +311,8 @@ function Composer() {
           <PaperclipIcon size={15} />
           <span className="flex items-center gap-3">
             <span className="flex items-center gap-1.5 text-(--p-text-primary)">
-              <AgentIcon agent="claude" /> Opus 5.5 <span className="text-(--p-text-muted)">High</span>
+              <AgentIcon agent="claude" /> Opus 5.5{" "}
+              <span className="text-(--p-text-muted)">High</span>
             </span>
             <span className="flex size-6 items-center justify-center rounded-full bg-(--p-surface-hover) text-(--p-text-primary)">
               <ArrowUpIcon size={12} />

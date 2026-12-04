@@ -46,9 +46,7 @@ export function BrandBadges({
       {/* Shared backgrounds that glide between badges, across both groups. */}
       <SlidingHighlight selected={selected} />
       <ul className="flex max-w-5xl flex-wrap justify-center gap-1.5">
-        {brands.map(({ icon, theme }) =>
-          option(theme, icon.title, themeIds.includes(theme)),
-        )}
+        {brands.map(({ icon, theme }) => option(theme, icon.title, themeIds.includes(theme)))}
       </ul>
 
       <div className="flex flex-col items-center gap-5">
@@ -83,7 +81,10 @@ function ThemeOption({
       data-highlight-id={id}
       title={available ? undefined : "Theme coming soon"}
       onClick={onClick}
-      className={cn(badgeVariants({ selected, bare: true }), !available && "cursor-default opacity-40")}
+      className={cn(
+        badgeVariants({ selected, bare: true }),
+        !available && "cursor-default opacity-40",
+      )}
     >
       {children}
     </button>
@@ -94,10 +95,7 @@ function ThemeOption({
 // font size; a neutral placeholder for themes not built yet.
 function Strip({ colors }: { colors?: string[] }) {
   return (
-    <span
-      aria-hidden
-      className="flex h-[1em] w-[1.75em] shrink-0 overflow-hidden rounded-[3px]"
-    >
+    <span aria-hidden className="flex h-[1em] w-[1.75em] shrink-0 overflow-hidden rounded-[3px]">
       {(colors ?? ["var(--line)"]).map((c, i) => (
         <span key={i} className="flex-1" style={{ background: c }} />
       ))}

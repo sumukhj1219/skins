@@ -1,14 +1,10 @@
-import {
-  ArrowUpRightIcon,
-  GithubLogoIcon,
-  XLogoIcon,
-} from "@phosphor-icons/react/ssr";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteWaves } from "@/components/backgrounds/site-waves";
 import { Divider } from "@/components/frame";
-import { Logo } from "@/components/logo";
-import { navButton } from "@/components/ui/badge";
+import { SocialLinks } from "@/components/social-links";
+import { Wordmark } from "@/components/wordmark";
 import { repoUrl, xUrl } from "@/lib/site";
 
 type FooterLink = { label: string; href: string };
@@ -51,87 +47,49 @@ const groups: { title: string; links: FooterLink[] }[] = [
 
 const isExternal = (href: string) => href.startsWith("http");
 
-// Rendered inside the page column so the rails and corner squares carry on
-// down to the bottom of the page.
+// Rendered inside the page column so the rails run to the bottom of the page.
 export function Footer() {
   return (
     <footer className="relative isolate text-sm">
-      {/* The same waves as the hero, fading upward into the page. */}
       <SiteWaves fade="top" />
       <Divider />
       <div className="grid gap-10 px-6 py-16 lg:grid-cols-[1.6fr_3fr]">
         <div className="flex flex-col items-start gap-4">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-base font-semibold tracking-tight"
-          >
-            <Logo className="h-[1.1rem]" />
-            Skins
+          <Link href="/" className="text-base font-semibold tracking-tight">
+            <Wordmark compact />
           </Link>
           <p className="max-w-xs leading-relaxed text-muted">
-            Themes for Claude Code, Codex CLI, T3 Code and Ghostty. Free
-            and open source.
+            Themes for Claude Code, Codex CLI, T3 Code and Ghostty. Free and open source.
           </p>
         </div>
 
         <div className="grid grid-cols-3 gap-6">
-        {groups.map((group) => (
-          <nav
-            key={group.title}
-            aria-label={group.title}
-            className="flex flex-col gap-3"
-          >
-            <h2 className="font-medium text-foreground">{group.title}</h2>
-            <ul className="flex flex-col gap-2.5">
-              {group.links.map((link) => (
-                <li key={link.label}>
-                  <FooterAnchor href={link.href}>{link.label}</FooterAnchor>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+          {groups.map((group) => (
+            <nav key={group.title} aria-label={group.title} className="flex flex-col gap-3">
+              <h2 className="font-medium text-foreground">{group.title}</h2>
+              <ul className="flex flex-col gap-2.5">
+                {group.links.map((link) => (
+                  <li key={link.label}>
+                    <FooterAnchor href={link.href}>{link.label}</FooterAnchor>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
       </div>
 
       <div className="flex items-center justify-between gap-4 px-6 py-6">
-        <p className="text-muted">
-          © Skins. Open source under the MIT License.
-        </p>
+        <p className="text-muted">© Skins. Open source under the MIT License.</p>
         <div className="flex gap-2">
-          <a
-            href={repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Skins on GitHub"
-            title="GitHub"
-            className={navButton({ square: true })}
-          >
-            <GithubLogoIcon size={18} />
-          </a>
-          <a
-            href={xUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Skins on X"
-            title="X"
-            className={navButton({ square: true })}
-          >
-            <XLogoIcon size={18} />
-          </a>
+          <SocialLinks />
         </div>
       </div>
     </footer>
   );
 }
 
-function FooterAnchor({
-  href,
-  children,
-}: {
-  href: string;
-  children: ReactNode;
-}) {
+function FooterAnchor({ href, children }: { href: string; children: ReactNode }) {
   const external = isExternal(href);
   const className =
     "group inline-flex items-center gap-1 text-muted transition-colors duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none";

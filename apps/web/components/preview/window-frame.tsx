@@ -6,7 +6,12 @@ const glyph = "fill-none stroke-[1.2]";
 
 // Sonoma's close, minimize and zoom buttons; the glyphs appear on hover, as on macOS.
 const trafficLights = [
-  { fill: "#ff5f57", rim: "#e2463f", path: "M3.5 3.5l5 5M8.5 3.5l-5 5", stroke: "stroke-[#4d0000]/70" },
+  {
+    fill: "#ff5f57",
+    rim: "#e2463f",
+    path: "M3.5 3.5l5 5M8.5 3.5l-5 5",
+    stroke: "stroke-[#4d0000]/70",
+  },
   { fill: "#febc2e", rim: "#e1a116", path: "M3 6h6", stroke: "stroke-[#5a3d00]/70" },
   { fill: "#28c840", rim: "#14ae2e", path: "M4 8V4h4M8 4v4H4", stroke: "stroke-[#003e00]/70" },
 ];

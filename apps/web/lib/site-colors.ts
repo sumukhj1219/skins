@@ -28,7 +28,6 @@ export const siteColors = {
   logo: LOGO_STEPS.map((amount) => mixOklab(foreground, background, amount)),
 };
 
-
 // `color-mix(in oklab, a <amount>, b)` for two hex colors.
 function mixOklab(a: string, b: string, amount: number) {
   const [l1, a1, b1] = toOklab(a);
@@ -69,6 +68,10 @@ function fromOklab([L, A, B]: [number, number, number]) {
     -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ];
   return `#${rgb
-    .map((c) => Math.round(Math.min(1, Math.max(0, toGamma(c))) * 255).toString(16).padStart(2, "0"))
+    .map((c) =>
+      Math.round(Math.min(1, Math.max(0, toGamma(c))) * 255)
+        .toString(16)
+        .padStart(2, "0"),
+    )
     .join("")}`;
 }

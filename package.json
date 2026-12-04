@@ -8,7 +8,12 @@
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter @skins/themes test",
-    "check:themes": "pnpm --filter @skins/themes check"
+    "check:themes": "pnpm --filter @skins/themes check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm knip && pnpm check:themes && pnpm test",
+    "prepare": "simple-git-hooks",
+    "knip": "knip"
   },
   "description": "Themes for Claude Code, Codex CLI, T3 Code and Ghostty.",
   "license": "MIT",
@@ -18,5 +23,15 @@
   },
   "engines": {
     "node": ">=26"
+  },
+  "devDependencies": {
+    "knip": "^6.51.0",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "simple-git-hooks": "^2.14.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged"
   }
 }

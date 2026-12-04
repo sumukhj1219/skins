@@ -11,13 +11,16 @@ pnpm install
 pnpm dev
 ```
 
+`pnpm install` also sets up a pre-commit hook that formats and lints the files you stage.
+
 Before opening a pull request, run:
 
 ```sh
-pnpm check:themes && pnpm test && pnpm lint && pnpm typecheck && pnpm build
+pnpm check   # formatting, lint, types, unused code, theme contrast and adapter tests
+pnpm build
 ```
 
-CI runs the same checks.
+`pnpm format` fixes formatting. CI runs the same checks, plus CodeQL and a review of new dependencies.
 
 ## Adding a theme
 

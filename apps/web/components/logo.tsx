@@ -1,11 +1,8 @@
 import { useId } from "react";
 import { cn } from "@/lib/cn";
 
-// Four parallelograms leaning at 60°, one per color in a theme badge's strip.
-// The viewBox hugs the bars, so the mark's height is exactly the bar height:
-// size it with `h-[1cap]` and align it to the baseline to sit flush with the
-// capitals of the wordmark beside it. Fills are shades of the site background
-// (--logo-1 … --logo-4 in globals.css).
+// Four parallelograms leaning at 60°. The viewBox hugs the bars, so `h-[1cap]`
+// on a baseline-aligned mark sits flush with the capitals beside it.
 export const LOGO_HEIGHT = 52;
 const HEIGHT = LOGO_HEIGHT;
 const RUN = 30; // Lean across the full height: 52 / tan(60°).
@@ -14,8 +11,8 @@ const GAP = 0; // Bars sit flush; the shade steps separate them.
 export const LOGO_WIDTH = RUN + 4 * WIDTH + 3 * GAP; // 66
 const TOTAL = LOGO_WIDTH;
 
-/** Bar outlines, back to front, for drawing the mark outside React DOM (icons, OG image). */
-export const LOGO_PATHS = [0, 1, 2, 3].map((i) => {
+/** Bar outlines, back to front. */
+const LOGO_PATHS = [0, 1, 2, 3].map((i) => {
   const x = i * (WIDTH + GAP);
   return `M${x} ${HEIGHT} L${x + RUN} 0 L${x + RUN + WIDTH} 0 L${x + WIDTH} ${HEIGHT} Z`;
 });
@@ -39,10 +36,8 @@ const SHINE = [1, 0.5, 0.24, 0.1];
 const SKEW = (-Math.atan(RUN / HEIGHT) * 180) / Math.PI;
 
 /**
- * The blade layers, as plain SVG children: shared by the site logo (CSS
- * variable fills, a useId prefix) and the Open Graph image (hex fills, a fixed
- * prefix), so the two can't drift apart. A function, not a component, so the
- * OG renderer gets bare SVG elements.
+ * The blade layers as plain SVG children, shared by the site logo and the OG
+ * image. A function rather than a component, so ImageResponse gets bare SVG.
  */
 export function bladeLayers(id: string, fills: readonly string[]) {
   const ref = (name: string) => `url(#${id}-${name})`;
@@ -61,7 +56,6 @@ export function bladeLayers(id: string, fills: readonly string[]) {
         <filter id={def("soft")} x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="0.5" />
         </filter>
-        {/* The hotspot lands on the front blade only. */}
         <clipPath id={def("clip")}>
           <path d={LOGO_PATHS[0]} />
         </clipPath>
@@ -91,14 +85,28 @@ export function bladeLayers(id: string, fills: readonly string[]) {
         })}
 
         {/* Top-down light shared by all blades, so it reads as one source. */}
-        <linearGradient id={def("light")} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={HEIGHT}>
+        <linearGradient
+          id={def("light")}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="0"
+          y2={HEIGHT}
+        >
           <stop offset="0" stopColor="#fff" stopOpacity="0.45" />
           <stop offset="0.06" stopColor="#fff" stopOpacity="0.16" />
           <stop offset="0.4" stopColor="#fff" stopOpacity="0.03" />
           <stop offset="0.6" stopColor="#fff" stopOpacity="0" />
           <stop offset="1" stopColor="#000" stopOpacity="0.32" />
         </linearGradient>
-        <linearGradient id={def("edge")} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={HEIGHT}>
+        <linearGradient
+          id={def("edge")}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="0"
+          y2={HEIGHT}
+        >
           <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
           <stop offset="0.55" stopColor="#fff" stopOpacity="0.15" />
           <stop offset="1" stopColor="#fff" stopOpacity="0.02" />
@@ -116,13 +124,11 @@ export function bladeLayers(id: string, fills: readonly string[]) {
         </radialGradient>
       </defs>
 
-      {/* Shadow cast down and to the right onto the page. */}
       <g filter={ref("cast")} opacity="0.55">
         {LOGO_PATHS.map((d) => (
           <path key={d} d={d} fill="#000" />
         ))}
       </g>
-      {/* A soft glow the blades give off. */}
       <g filter={ref("glow")} opacity="0.38">
         {bars.map(({ d, fill }) => (
           <path key={d} d={d} fill={fill} />
@@ -139,7 +145,6 @@ export function bladeLayers(id: string, fills: readonly string[]) {
         <path key={i} d={LOGO_PATHS[i]} fill={ref("light")} opacity={0.15 + 0.85 * SHINE[i]} />
       ))}
 
-      {/* Dark trailing edges and feet: the blades' undersides. */}
       {INDEX.map((i) => (
         <path key={i} d={strip(i, "trail", 0.9)} fill="#000" opacity="0.35" />
       ))}
@@ -147,36 +152,26 @@ export function bladeLayers(id: string, fills: readonly string[]) {
         <path key={i} d={foot(i, 1)} fill="#000" opacity="0.3" />
       ))}
 
-      {/* The honed leading edge, with a slight bloom. */}
       <g filter={ref("soft")} opacity="0.6">
         {INDEX.map((i) => (
           <path key={i} d={strip(i, "lead", 1.4)} fill={ref("edge")} opacity={SHINE[i]} />
         ))}
       </g>
       {INDEX.map((i) => (
-        <path key={i} d={strip(i, "lead", 0.7)} fill={ref("edge")} opacity={0.12 + 0.88 * SHINE[i]} />
+        <path
+          key={i}
+          d={strip(i, "lead", 0.7)}
+          fill={ref("edge")}
+          opacity={0.12 + 0.88 * SHINE[i]}
+        />
       ))}
 
-      {/* Specular hotspot near the tips, kept on the metal. */}
-      <ellipse
-        clipPath={ref("clip")}
-        cx={RUN + 6}
-        cy="5"
-        rx="16"
-        ry="8"
-        fill={ref("spec")}
-      />
+      <ellipse clipPath={ref("clip")} cx={RUN + 6} cy="5" rx="16" ry="8" fill={ref("spec")} />
     </>
   );
 }
 
-/**
- * The mark as four polished steel blades. Built up in layers, back to front:
- * a shadow cast on the page, a faint bloom, the base shades, a bevelled
- * cross-section across each blade, top-down light, dark trailing and foot
- * edges, a honed leading edge with a little bloom, and a specular hotspot near
- * the tip. Pass `flat` for the plain fills (tiny sizes, print).
- */
+/** The mark as four steel blades. `flat` renders the plain fills. */
 export function Logo({ className, flat = false }: { className?: string; flat?: boolean }) {
   const id = useId().replace(/:/g, "");
 
@@ -203,7 +198,10 @@ export function Logo({ className, flat = false }: { className?: string; flat?: b
       className={cn("h-[1cap] w-auto shrink-0", className)}
       style={{ aspectRatio: `${TOTAL} / ${HEIGHT}` }}
     >
-      {bladeLayers(id, bars.map((b) => b.fill))}
+      {bladeLayers(
+        id,
+        bars.map((b) => b.fill),
+      )}
     </svg>
   );
 }

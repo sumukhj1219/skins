@@ -30,7 +30,10 @@ for (const theme of themes) {
       }
       if (file.mimeType === "application/json") {
         const json = JSON.parse(file.content);
-        const colors = target === "claude-code" ? Object.values(json.overrides) : [json.canvas, json.accent, ...Object.values(json.colors)];
+        const colors =
+          target === "claude-code"
+            ? Object.values(json.overrides)
+            : [json.canvas, json.accent, ...Object.values(json.colors)];
         if (!colors.every((c) => hex.test(String(c)))) fail(`${where}: bad color`);
         if (json.base && json.base !== mode) fail(`${where}: base`);
         if (json.appearance && json.appearance !== mode) fail(`${where}: appearance`);
@@ -43,10 +46,15 @@ for (const theme of themes) {
         }
       } else {
         const colors = [...file.content.matchAll(/<string>(#[^<]*)<\/string>/g)].map((m) => m[1]);
-        if (colors.length < 20 || !colors.every((c) => hex.test(c))) fail(`${where}: bad tmTheme colors`);
+        if (colors.length < 20 || !colors.every((c) => hex.test(c)))
+          fail(`${where}: bad tmTheme colors`);
       }
     }
   }
 }
-console.log(failures ? `\n${failures} failures.` : `All ${themes.length * 2 * Object.keys(adapters).length} files are well formed.`);
+console.log(
+  failures
+    ? `\n${failures} failures.`
+    : `All ${themes.length * 2 * Object.keys(adapters).length} files are well formed.`,
+);
 process.exit(failures ? 1 : 0);

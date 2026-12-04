@@ -14,11 +14,21 @@ const logos: Record<Exclude<Agent, "codex">, { icon: SimpleIcon; color: string }
 
 export function AgentIcon({ agent, className }: { agent: Agent; className?: string }) {
   if (agent === "codex") {
-    return <OpenAiLogoIcon aria-hidden className={cn("size-3.5 shrink-0 text-(--p-text-muted)", className)} />;
+    return (
+      <OpenAiLogoIcon
+        aria-hidden
+        className={cn("size-3.5 shrink-0 text-(--p-text-muted)", className)}
+      />
+    );
   }
   const { icon, color } = logos[agent];
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className={cn("size-3.5 shrink-0", className)} style={{ fill: color }}>
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      className={cn("size-3.5 shrink-0", className)}
+      style={{ fill: color }}
+    >
       <path d={icon.path} />
     </svg>
   );

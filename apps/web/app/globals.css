@@ -10,11 +10,6 @@
   --muted: #4f4f4e;
   --badge: #1c1c1c;
   --badge-border: rgb(255 255 255 / 0.06);
-  /* Raised surfaces: a top highlight, a bottom edge and a hairline outline. */
-  --badge-shadow:
-    inset 0 1px 0 0 rgb(255 255 255 / 0.06), inset 0 -1px 0 0 rgb(0 0 0 / 0.3),
-    0 0 0 1px var(--badge-border), 0 1px 2px -1px rgb(0 0 0 / 0.5);
-  --badge-shadow-pressed: inset 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 0 0 1px var(--badge-border);
   --line: #262626;
 }
 
@@ -34,8 +29,6 @@
   --color-badge-border: var(--badge-border);
   --color-line: var(--line);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --shadow-badge: var(--badge-shadow);
-  --shadow-badge-pressed: var(--badge-shadow-pressed);
 }
 
 @theme {

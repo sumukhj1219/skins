@@ -47,55 +47,54 @@ export function TargetTabs({
   return (
     <div className="flex w-full flex-col items-center gap-8">
       <div className="flex flex-col items-center gap-4">
-      <div className="flex flex-wrap items-center justify-center gap-2">
-      <div
-        ref={listRef}
-        role="tablist"
-        aria-label="Preview target"
-        className="relative flex flex-wrap items-center justify-center gap-2"
-      >
-        {/* One highlight that slides to the selected tab. */}
-        {pill && (
-          <span
-            aria-hidden
-            className={cn(
-              "absolute top-0 left-0 rounded-xl bg-badge",
-              pill.animate &&
-                "transition-[transform,width,height] duration-300 ease-out-quint",
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <div
+            ref={listRef}
+            role="tablist"
+            aria-label="Preview target"
+            className="relative flex flex-wrap items-center justify-center gap-2"
+          >
+            {/* One highlight that slides to the selected tab. */}
+            {pill && (
+              <span
+                aria-hidden
+                className={cn(
+                  "absolute top-0 left-0 rounded-xl bg-badge",
+                  pill.animate && "transition-[transform,width,height] duration-300 ease-out-quint",
+                )}
+                style={pill.style}
+              />
             )}
-            style={pill.style}
-          />
-        )}
-        {panels.map((panel, i) => {
-          const selected = panel.id === active;
-          return (
-            <button
-              key={panel.id}
-              ref={(el) => {
-                tabRefs.current[i] = el;
-              }}
-              id={`tab-${panel.id}`}
-              role="tab"
-              type="button"
-              aria-selected={selected}
-              aria-controls={`panel-${panel.id}`}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => onChange(panel.id)}
-              onKeyDown={(e) => onKeyDown(e, i)}
-              className={cn(
-                badgeVariants({ selected: selected && !pill }),
-                "relative",
-                selected && "text-foreground hover:bg-transparent",
-              )}
-            >
-              {panel.label}
-            </button>
-          );
-        })}
-      </div>
-      {trailing}
-      </div>
-      {footer}
+            {panels.map((panel, i) => {
+              const selected = panel.id === active;
+              return (
+                <button
+                  key={panel.id}
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
+                  }}
+                  id={`tab-${panel.id}`}
+                  role="tab"
+                  type="button"
+                  aria-selected={selected}
+                  aria-controls={`panel-${panel.id}`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => onChange(panel.id)}
+                  onKeyDown={(e) => onKeyDown(e, i)}
+                  className={cn(
+                    badgeVariants({ selected: selected && !pill }),
+                    "relative",
+                    selected && "text-foreground hover:bg-transparent",
+                  )}
+                >
+                  {panel.label}
+                </button>
+              );
+            })}
+          </div>
+          {trailing}
+        </div>
+        {footer}
       </div>
 
       {panels.map((panel) => (

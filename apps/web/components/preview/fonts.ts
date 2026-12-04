@@ -12,7 +12,6 @@ export const macFallback = Inter({
 export const macFontStack =
   '-apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-mac-fallback), "Helvetica Neue", sans-serif';
 
-
 /** Ghostty's default font. Regular only: previews never use bold or italic. */
 export const ghosttyMono = JetBrains_Mono({
   variable: "--font-ghostty-mono",

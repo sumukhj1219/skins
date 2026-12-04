@@ -25,7 +25,9 @@ export function SlidingHighlight({ selected }: { selected?: string }) {
     const container = anchor.current?.parentElement;
     if (!container) return;
     const measure = () => {
-      const el = selected ? container.querySelector<HTMLElement>(`[data-highlight-id="${selected}"]`) : null;
+      const el = selected
+        ? container.querySelector<HTMLElement>(`[data-highlight-id="${selected}"]`)
+        : null;
       setActive((prev) =>
         el
           ? { box: boxOf(el, container), visible: true, animate: prev?.visible ?? false }

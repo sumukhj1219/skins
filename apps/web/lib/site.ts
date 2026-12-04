@@ -35,6 +35,5 @@ export const themeFilePath = (theme: string, target: string, mode: string) =>
 
 export const repoUrl = "https://github.com/sumukhj1219/skins";
 
-/** The creator's X (Twitter) profile. */
 export const xHandle = "@biggbloo";
 export const xUrl = "https://x.com/biggbloo";

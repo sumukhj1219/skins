@@ -26,7 +26,11 @@ export function ModeToggle({
       title={`Switch to ${next} mode`}
       className={cn(badgeVariants(), "h-9 px-3")}
     >
-      <IconSwap show={mode === "dark" ? "a" : "b"} a={<MoonIcon size={16} />} b={<SunIcon size={16} />} />
+      <IconSwap
+        show={mode === "dark" ? "a" : "b"}
+        a={<MoonIcon size={16} />}
+        b={<SunIcon size={16} />}
+      />
     </button>
   );
 }

@@ -1,8 +1,7 @@
 import type { ThemeTokens } from "../schema.ts";
 import { names, tokens, type Adapter } from "./types.ts";
 
-const xml = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const scopes: [name: string, scope: string, color: (t: ThemeTokens) => string][] = [
   ["Comment", "comment, punctuation.definition.comment", (t) => t.syntax.comment],
@@ -10,10 +9,22 @@ const scopes: [name: string, scope: string, color: (t: ThemeTokens) => string][]
   ["Number", "constant.numeric, constant.language, constant.character", (t) => t.syntax.number],
   ["Keyword", "keyword, keyword.control, keyword.operator.new", (t) => t.syntax.keyword],
   ["Storage", "storage, storage.type, storage.modifier", (t) => t.syntax.storage],
-  ["Function", "entity.name.function, support.function, meta.function-call", (t) => t.syntax.function],
-  ["Type", "entity.name.type, entity.name.class, support.type, support.class, entity.other.inherited-class", (t) => t.syntax.type],
+  [
+    "Function",
+    "entity.name.function, support.function, meta.function-call",
+    (t) => t.syntax.function,
+  ],
+  [
+    "Type",
+    "entity.name.type, entity.name.class, support.type, support.class, entity.other.inherited-class",
+    (t) => t.syntax.type,
+  ],
   ["Variable", "variable, variable.parameter", (t) => t.syntax.variable],
-  ["Property", "variable.other.property, variable.other.object.property, meta.object-literal.key, support.variable.property", (t) => t.syntax.property],
+  [
+    "Property",
+    "variable.other.property, variable.other.object.property, meta.object-literal.key, support.variable.property",
+    (t) => t.syntax.property,
+  ],
   ["Punctuation", "punctuation, keyword.operator", (t) => t.syntax.punctuation],
   ["Tag", "entity.name.tag", (t) => t.syntax.keyword],
   ["Attribute", "entity.other.attribute-name", (t) => t.syntax.property],
@@ -46,8 +57,14 @@ export const codexCli: Adapter = (theme, mode) => {
       invisibles: t.text.subtle,
     })}</dict>`,
     ...scopes.map(([name, scope, color]) => rule(name, scope, { foreground: color(t) })),
-    rule("Inserted", "markup.inserted", { foreground: t.diff.addedText, background: t.diff.addedBg }),
-    rule("Deleted", "markup.deleted", { foreground: t.diff.removedText, background: t.diff.removedBg }),
+    rule("Inserted", "markup.inserted", {
+      foreground: t.diff.addedText,
+      background: t.diff.addedBg,
+    }),
+    rule("Deleted", "markup.deleted", {
+      foreground: t.diff.removedText,
+      background: t.diff.removedBg,
+    }),
     rule("Changed", "markup.changed", { foreground: t.status.warning }),
   ];
 

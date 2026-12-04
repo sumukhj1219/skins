@@ -15,7 +15,10 @@ export function badgeVariants({
     "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium",
     motion,
     bare
-      ? cn("relative border-transparent", selected ? "text-foreground" : "text-muted hover:text-foreground")
+      ? cn(
+          "relative border-transparent",
+          selected ? "text-foreground" : "text-muted hover:text-foreground",
+        )
       : selected
         ? "border-badge-border bg-badge text-foreground"
         : "border-transparent text-muted hover:border-badge-border hover:bg-badge hover:text-foreground active:border-badge-border active:bg-badge",
@@ -24,8 +27,6 @@ export function badgeVariants({
 
 export function navButton({ square = false }: { square?: boolean } = {}) {
   return cn(
-    // No fill, outline or shadow at rest, so it sits flush on the page; a
-    // faint fill appears only on hover.
     "inline-flex h-9 items-center justify-center gap-2 rounded-lg text-sm text-muted hover:bg-badge hover:text-foreground",
     motion,
     square ? "w-9" : "px-3",

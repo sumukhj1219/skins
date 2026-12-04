@@ -5,10 +5,8 @@ import { siteColors } from "@/lib/site-colors";
 const PAD = 14;
 
 /**
- * The steel-blade logo with literal colors, for ImageResponse (no CSS
- * variables there). The viewBox is padded so the shadow and glow aren't
- * clipped, and negative margins cancel the padding in layout, so `height`
- * is still the mark's own height.
+ * The logo with literal colors for ImageResponse. The viewBox is padded so the
+ * shadow and glow aren't clipped; negative margins cancel it out in layout.
  */
 export function LogoMarkOg({ height }: { height: number }) {
   const scale = height / LOGO_HEIGHT;

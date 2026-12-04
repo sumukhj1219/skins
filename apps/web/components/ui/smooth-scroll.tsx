@@ -3,11 +3,7 @@
 import { ReactLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 
-/**
- * Eased wheel and trackpad scrolling for the whole page (Lenis). Anchor links
- * glide to their target; nested scrollers (code panes, tab rows) keep their
- * own scroll; reduced-motion users get plain native scrolling.
- */
+/** Eased page scrolling. Nested scrollers keep native scroll; reduced motion disables easing. */
 export function SmoothScroll() {
   return (
     <ReactLenis

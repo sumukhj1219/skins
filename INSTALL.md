@@ -8,12 +8,12 @@ https://skins.sumukh.art/t/<theme>/<tool>/<mode>
 
 `<tool>` is `claude-code`, `codex-cli`, `t3-code` or `ghostty`, and `<mode>` is `dark` or `light`.
 
-| Tool | Save to | Then |
-| --- | --- | --- |
-| Claude Code | `~/.claude/themes/skins-<theme>-<mode>.json` | Run `/theme` and pick it |
-| Codex CLI | `~/.codex/themes/skins-<theme>-<mode>.tmTheme` | Run `/theme` and pick it |
-| Ghostty | `~/.config/ghostty/themes/skins-<theme>-<mode>` | Set `theme = skins-<theme>-<mode>` in your config |
-| T3 Code | (import in the app) | Settings → Appearance → Create theme → import |
+| Tool        | Save to                                         | Then                                              |
+| ----------- | ----------------------------------------------- | ------------------------------------------------- |
+| Claude Code | `~/.claude/themes/skins-<theme>-<mode>.json`    | Run `/theme` and pick it                          |
+| Codex CLI   | `~/.codex/themes/skins-<theme>-<mode>.tmTheme`  | Run `/theme` and pick it                          |
+| Ghostty     | `~/.config/ghostty/themes/skins-<theme>-<mode>` | Set `theme = skins-<theme>-<mode>` in your config |
+| T3 Code     | (import in the app)                             | Settings → Appearance → Create theme → import     |
 
 For example, Dracula for Claude Code:
 

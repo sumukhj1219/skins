@@ -44,7 +44,11 @@ export function ExportButtons({ file }: { file: ThemeFile }) {
   return (
     <>
       <button type="button" onClick={copy} className={button} aria-live="polite">
-        <IconSwap show={copied ? "b" : "a"} a={<CopyIcon size={16} />} b={<CheckIcon size={16} />} />
+        <IconSwap
+          show={copied ? "b" : "a"}
+          a={<CopyIcon size={16} />}
+          b={<CheckIcon size={16} />}
+        />
         {copied ? "Copied" : "Copy"}
       </button>
       <button type="button" onClick={download} className={button} title={file.filename}>

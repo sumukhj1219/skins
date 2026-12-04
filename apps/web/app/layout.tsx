@@ -10,6 +10,7 @@ import {
   siteUrl,
 } from "@/lib/site";
 import { siteColors } from "@/lib/site-colors";
+import { ClickSounds } from "@/components/ui/click-sounds";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import "./globals.css";
 
@@ -56,12 +57,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <SmoothScroll />
+        <ClickSounds />
         {children}
       </body>
     </html>

@@ -43,7 +43,7 @@ export function DiffRow({
 }
 
 /** Row height of the terminal grid; matches leading-[19px] on the container. */
-export const ROW = "h-[19px]";
+const ROW = "h-[19px]";
 
 export function Row({
   indent = 0,
@@ -55,7 +55,10 @@ export function Row({
   children: ReactNode;
 }) {
   return (
-    <p className={cn("shrink-0", className)} style={indent ? { paddingLeft: `${indent}ch` } : undefined}>
+    <p
+      className={cn("shrink-0", className)}
+      style={indent ? { paddingLeft: `${indent}ch` } : undefined}
+    >
       {children}
     </p>
   );
@@ -66,7 +69,5 @@ export function Blank() {
 }
 
 export function Cursor() {
-  return (
-    <span className="inline-block h-[15px] w-[1ch] translate-y-[3px] bg-(--p-text-primary)" />
-  );
+  return <span className="inline-block h-[15px] w-[1ch] translate-y-[3px] bg-(--p-text-primary)" />;
 }

@@ -9,7 +9,10 @@ export function generateStaticParams() {
   );
 }
 
-export async function GET(_request: Request, { params }: RouteContext<"/t/[theme]/[target]/[mode]">) {
+export async function GET(
+  _request: Request,
+  { params }: RouteContext<"/t/[theme]/[target]/[mode]">,
+) {
   const { theme: id, target, mode } = await params;
   const theme = themes.find((t) => t.id === id);
   if (!theme || !isTarget(target) || (mode !== "dark" && mode !== "light")) {
