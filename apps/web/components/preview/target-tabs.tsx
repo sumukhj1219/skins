@@ -59,7 +59,7 @@ export function TargetTabs({
           <span
             aria-hidden
             className={cn(
-              "absolute top-0 left-0 rounded-sm bg-badge",
+              "absolute top-0 left-0 rounded-xl bg-badge",
               pill.animate &&
                 "transition-[transform,width,height] duration-300 ease-out-quint",
             )}

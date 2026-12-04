@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import { siteThemeScript } from "@/lib/site";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const jakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -18,13 +17,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jakartaSans.variable} h-full antialiased`}
-      // The theme script may add `dark` before React hydrates.
-      suppressHydrationWarning
+      className={`${inter.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: siteThemeScript }} />
-      </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         {children}
       </body>

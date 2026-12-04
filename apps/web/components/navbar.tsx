@@ -1,5 +1,7 @@
 import { GithubLogoIcon, XLogoIcon } from "@phosphor-icons/react/ssr";
-import { SiteThemeToggle } from "@/components/site-theme-toggle";
+import Link from "next/link";
+import { column, CornerRow } from "@/components/frame";
+import { Logo } from "@/components/logo";
 import { navButton } from "@/components/ui/badge";
 import { getStarCount } from "@/lib/github";
 import { repoUrl, xUrl } from "@/lib/site";
@@ -9,8 +11,12 @@ const compact = new Intl.NumberFormat("en", { notation: "compact" });
 export async function Navbar() {
   const stars = await getStarCount();
   return (
-    <header className="h-16 shrink-0">
-      <nav className="mx-auto flex h-full max-w-7xl items-center justify-end gap-2 px-6">
+    <header className="relative z-20 shrink-0 border-b border-line">
+      <nav className={`${column} flex h-16 items-center gap-2 px-6`}>
+        <Link href="/" className="mr-auto flex items-center gap-2 text-base font-semibold tracking-tight">
+          <Logo className="h-[1.1rem]" />
+          Skins
+        </Link>
         <a
           href={repoUrl}
           target="_blank"
@@ -32,8 +38,9 @@ export async function Navbar() {
         >
           <XLogoIcon size={18} />
         </a>
-        <SiteThemeToggle />
       </nav>
+      {/* Squares where the navbar line meets the page rails. */}
+      <CornerRow />
     </header>
   );
 }
