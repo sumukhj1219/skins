@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import type { Theme, ThemeMode } from "@skins/themes";
 import { select, useSelectedMode, useSelectedTheme } from "./selection";
 import { TargetTabs, type TargetPanel } from "./target-tabs";
-import { ExportButtons, InstallHint, useThemeFile } from "./export-controls";
+import { ExportButtons, InstallCommand, InstallHint, useThemeFile } from "./export-controls";
 import { ModeToggle } from "./theme-controls";
 import { themeVars } from "./theme";
 
@@ -33,7 +33,16 @@ export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: Tar
             )}
           </>
         }
-        footer={file && <InstallHint file={file} />}
+        footer={
+          <div className="flex max-w-full flex-col items-center gap-3">
+            <InstallCommand
+              theme={theme}
+              mode={mode}
+              tool={file && panels.find((p) => p.id === app)}
+            />
+            {file && <InstallHint file={file} />}
+          </div>
+        }
       />
     </div>
   );

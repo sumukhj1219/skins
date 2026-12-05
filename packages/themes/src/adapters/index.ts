@@ -15,4 +15,5 @@ export const adapters = {
 
 export type TargetId = keyof typeof adapters;
 
-export const isTarget = (id: string): id is TargetId => id in adapters;
+/** Own keys only: `in` would also accept inherited names like "constructor". */
+export const isTarget = (id: string): id is TargetId => Object.hasOwn(adapters, id);

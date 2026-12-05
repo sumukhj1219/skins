@@ -1,0 +1,41 @@
+{
+  "name": "skins-cli",
+  "version": "0.1.0",
+  "description": "Install Skins themes for Claude Code, Codex CLI, T3 Code and Ghostty in one command.",
+  "type": "module",
+  "bin": {
+    "skins": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "pnpm build",
+    "test": "node scripts/test.ts",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@skins/themes": "workspace:*",
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "theme",
+    "claude-code",
+    "codex",
+    "t3-code",
+    "ghostty",
+    "terminal"
+  ],
+  "homepage": "https://skins.sumukh.art",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sumukhj1219/skins.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT"
+}

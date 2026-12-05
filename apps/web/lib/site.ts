@@ -33,6 +33,18 @@ export const siteKeywords = [
 export const themeFilePath = (theme: string, target: string, mode: string) =>
   `/t/${theme}/${target}/${mode}`;
 
+/** The npm package for the `skins` CLI (the name `skins` is taken on npm). */
+const cliPackage = "skins-cli";
+
+/**
+ * One command that installs a theme: for every supported tool found, or with
+ * `tool`, only for that one (the CLI's --<tool> flag).
+ */
+export const cliCommand = (theme: string, mode: string, tool?: string) =>
+  [`npx ${cliPackage} add ${theme}`, tool && `--${tool}`, mode === "light" && "--mode light"]
+    .filter(Boolean)
+    .join(" ");
+
 export const repoUrl = "https://github.com/sumukhj1219/skins";
 
 export const xHandle = "@biggbloo";
