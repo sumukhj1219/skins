@@ -53,13 +53,13 @@ export default function Home() {
           run the full height of the page while the footer stays its own landmark. */}
       <div className={`${column} flex flex-1 flex-col`}>
         <main className="flex flex-1 flex-col">
-          <section className="relative isolate flex flex-col items-center overflow-hidden px-4 pt-20 pb-20 text-center sm:px-6 sm:pt-32 sm:pb-28">
+          <section className="relative isolate flex flex-col items-center overflow-hidden px-3 pt-24 pb-24 text-center sm:px-6 sm:pt-32 sm:pb-28">
             <SiteWaves fade="bottom" />
-            <h1 className="animate-enter text-6xl leading-none tracking-tighter sm:text-7xl">
+            <h1 className="animate-enter text-5xl leading-none tracking-tighter sm:text-7xl">
               <Wordmark />
             </h1>
             <p
-              className="mt-9 max-w-xl animate-enter text-base leading-relaxed text-balance text-foreground sm:mt-10 sm:text-lg"
+              className="mt-7 max-w-88 animate-enter text-xs/5 text-balance text-foreground/80 max-[374px]:text-[11.5px] sm:mt-10 sm:max-w-xl sm:text-lg/relaxed sm:text-foreground"
               style={{ animationDelay: "120ms" }}
             >
               Themes for Claude Code, Codex CLI, T3 Code and Ghostty, inspired by the tools you
@@ -70,11 +70,14 @@ export default function Home() {
           <section
             id="themes"
             aria-labelledby="themes-heading"
-            className="flex animate-enter scroll-mt-4 flex-col items-center px-6 py-16 sm:py-24"
+            className="flex animate-enter scroll-mt-4 flex-col items-center px-0 py-16 sm:px-6 sm:py-24"
             style={{ animationDelay: "160ms" }}
           >
-            <header className="mb-10 text-center sm:mb-12">
-              <h2 id="themes-heading" className="text-3xl tracking-tight text-balance sm:text-4xl">
+            <header className="mb-10 px-6 text-center sm:mb-12 sm:px-0">
+              <h2
+                id="themes-heading"
+                className="text-2xl/tight tracking-tight text-balance sm:text-4xl"
+              >
                 Choose a theme
               </h2>
             </header>
@@ -89,7 +92,7 @@ export default function Home() {
           <Divider />
           <div
             id="preview"
-            className="flex w-full animate-enter scroll-mt-4 justify-center px-6 py-16 sm:py-24"
+            className="flex w-full animate-enter scroll-mt-4 justify-center px-4 py-16 sm:px-6 sm:py-24"
             style={{ animationDelay: "240ms" }}
           >
             <PreviewSection />

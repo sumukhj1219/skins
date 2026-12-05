@@ -50,12 +50,12 @@ const isExternal = (href: string) => href.startsWith("http");
 // Rendered inside the page column so the rails run to the bottom of the page.
 export function Footer() {
   return (
-    <footer className="relative isolate text-sm">
+    <footer className="relative isolate text-xs sm:text-[13px]">
       <SiteWaves fade="top" />
       <Divider />
-      <div className="grid gap-10 px-6 py-16 lg:grid-cols-[1.6fr_3fr]">
+      <div className="grid gap-10 px-6 py-14 sm:gap-10 sm:py-16 lg:grid-cols-[1.6fr_3fr]">
         <div className="flex flex-col items-start gap-4">
-          <Link href="/" className="text-base font-semibold tracking-tight">
+          <Link href="/" className="text-sm font-semibold tracking-tight sm:text-base">
             <Wordmark compact />
           </Link>
           <p className="max-w-xs leading-relaxed text-muted">
@@ -63,11 +63,15 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-4 sm:gap-6">
           {groups.map((group) => (
-            <nav key={group.title} aria-label={group.title} className="flex flex-col gap-3">
+            <nav
+              key={group.title}
+              aria-label={group.title}
+              className="flex flex-col gap-2.5 sm:gap-3"
+            >
               <h2 className="font-medium text-foreground">{group.title}</h2>
-              <ul className="flex flex-col gap-2.5">
+              <ul className="flex flex-col gap-2 leading-snug sm:gap-2.5">
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <FooterAnchor href={link.href}>{link.label}</FooterAnchor>
@@ -79,7 +83,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-4 px-6 py-6">
+      <div className="flex items-center justify-between gap-4 px-6 py-5 sm:py-6">
         <p className="text-muted">© Skins. Open source under the MIT License.</p>
         <div className="flex gap-2">
           <SocialLinks />

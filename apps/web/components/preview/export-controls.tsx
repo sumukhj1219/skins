@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, CopyIcon, TerminalIcon } from "@phosphor-icons/react";
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import type { Theme, ThemeMode } from "@skins/themes";
 import { adapters, isTarget, type ThemeFile } from "@skins/themes/adapters";
 import { useEffect, useState } from "react";
@@ -61,8 +61,7 @@ export function InstallCommand({
   const { copied, copy } = useCopy(command, command);
   return (
     <div className="flex max-w-full items-center gap-1 rounded-xl border border-badge-border bg-badge py-1 pr-1 pl-3">
-      <TerminalIcon size={16} aria-hidden className="shrink-0 text-muted" />
-      <code className="min-w-0 overflow-x-auto px-2 font-mono text-sm whitespace-nowrap text-foreground">
+      <code className="min-w-0 overflow-x-auto px-1 font-mono text-xs whitespace-nowrap text-foreground sm:px-2 sm:text-sm">
         {command}
       </code>
       <button
@@ -96,7 +95,7 @@ export function InstallHint({ file, href }: { file: ThemeFile; href: string }) {
   const theme = link(href, file.filename);
   const folder = path?.slice(0, path.lastIndexOf("/") + 1);
   return (
-    <details className="group flex max-w-2xl flex-col items-center text-center text-sm/6 text-foreground/60">
+    <details className="group flex max-w-2xl flex-col items-center text-center text-xs/5 text-foreground/60 sm:text-sm/6">
       <summary className="cursor-pointer list-none text-muted transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
         Install manually
       </summary>

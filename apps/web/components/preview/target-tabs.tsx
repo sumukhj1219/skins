@@ -10,8 +10,18 @@ import {
 } from "react";
 import { badgeVariants } from "@/components/ui/badge";
 import { cn } from "@/lib/cn";
+import { ToolLogo } from "./tool-logo";
 
-export type TargetPanel = { id: string; label: string; content: ReactNode };
+export type TargetPanel = {
+  id: string;
+  label: string;
+  content: ReactNode;
+  /**
+   * A terminal grid doesn't reflow. On phones the window keeps its desktop
+   * size and runs off the right and bottom of the screen, clipped and faded.
+   */
+  bleed?: boolean;
+};
 
 /**
  * Tabs for switching between preview targets. Every panel is rendered once and
@@ -45,14 +55,14 @@ export function TargetTabs({
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-8">
-      <div className="flex max-w-full flex-col items-center gap-6">
-        <div className="flex flex-wrap items-center justify-center gap-2">
+    <div className="flex w-full flex-col items-center gap-10 sm:gap-8">
+      <div className="flex max-w-full flex-col items-center gap-5 sm:gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
           <div
             ref={listRef}
             role="tablist"
             aria-label="Preview target"
-            className="relative flex flex-wrap items-center justify-center gap-2"
+            className="relative flex items-center justify-center gap-1 sm:gap-2"
           >
             {/* One highlight that slides to the selected tab. */}
             {pill && (
@@ -83,11 +93,13 @@ export function TargetTabs({
                   onKeyDown={(e) => onKeyDown(e, i)}
                   className={cn(
                     badgeVariants({ selected: selected && !pill }),
-                    "relative",
+                    "relative max-sm:px-3",
                     selected && "text-foreground hover:bg-transparent",
                   )}
                 >
-                  {panel.label}
+                  <ToolLogo tool={panel.id} />
+                  {/* Phones show the logo alone; the name stays for screen readers. */}
+                  <span className="max-sm:sr-only">{panel.label}</span>
                 </button>
               );
             })}
@@ -105,9 +117,18 @@ export function TargetTabs({
           aria-labelledby={`tab-${panel.id}`}
           hidden={panel.id !== active}
           data-preview
-          className="h-[720px] w-full"
+          className={cn(
+            "w-full",
+            panel.bleed
+              ? "max-md:-mr-4 max-md:h-[560px] max-md:w-[calc(100%+1rem)] max-md:overflow-hidden max-md:mask-r-from-75% max-md:mask-b-from-80% md:h-[720px]"
+              : "h-[560px] sm:h-[720px]",
+          )}
         >
-          {panel.content}
+          {panel.bleed ? (
+            <div className="h-[720px] max-md:w-[880px]">{panel.content}</div>
+          ) : (
+            panel.content
+          )}
         </div>
       ))}
     </div>
