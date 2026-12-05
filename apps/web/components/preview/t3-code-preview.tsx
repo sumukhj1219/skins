@@ -93,7 +93,11 @@ export function T3CodePreview() {
       <div className="flex h-full text-[13px]">
         <Sidebar />
 
-        <section className="relative flex min-w-0 flex-1 flex-col">
+        {/* The conversation area: where T3 Code themes may paint a gradient. */}
+        <section
+          className="relative flex min-w-0 flex-1 flex-col"
+          style={{ backgroundImage: "var(--p-gradient)" }}
+        >
           <header className="flex h-11 shrink-0 items-center justify-between px-4">
             <span className="flex items-center gap-2 text-(--p-text-muted)">
               <ProjectBadge project={projects.api} />

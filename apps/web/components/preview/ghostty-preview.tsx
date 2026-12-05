@@ -4,7 +4,7 @@ import { WindowFrame } from "./window-frame";
 
 export function GhosttyPreview() {
   return (
-    <WindowFrame title="~/projects/api-gateway" seamless>
+    <WindowFrame title="~/projects/api-gateway" seamless gradient>
       <div className="flex h-full flex-col justify-end overflow-hidden px-[1ch] pt-1 pb-2 font-(family-name:--font-ghostty-mono) text-[13px] leading-[19px] whitespace-pre">
         <Command>git status -sb</Command>
         <Row>

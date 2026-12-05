@@ -1,6 +1,6 @@
 {
   "name": "skins-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Install Skins themes for Claude Code, Codex CLI, T3 Code and Ghostty in one command.",
   "type": "module",
   "bin": {

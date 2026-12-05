@@ -1,13 +1,17 @@
 import astro from "../themes/astro.json";
+import ayu from "../themes/ayu.json";
 import bun from "../themes/bun.json";
 import catppuccin from "../themes/catppuccin.json";
 import claude from "../themes/claude.json";
 import cloudflare from "../themes/cloudflare.json";
 import dracula from "../themes/dracula.json";
+import everforest from "../themes/everforest.json";
 import github from "../themes/github.json";
 import gruvbox from "../themes/gruvbox.json";
+import kanagawa from "../themes/kanagawa.json";
 import mongodb from "../themes/mongodb.json";
 import neon from "../themes/neon.json";
+import night_owl from "../themes/night-owl.json";
 import netlify from "../themes/netlify.json";
 import noir from "../themes/noir.json";
 import nord from "../themes/nord.json";
@@ -27,6 +31,7 @@ import warp from "../themes/warp.json";
 import type { Theme } from "./schema";
 
 export type { Theme, ThemeMode, ThemeTokens } from "./schema";
+export { gradient, gradientCss, type Gradient } from "./gradient.ts";
 
 /**
  * All bundled themes: brands first (in badge order), then classics. The first
@@ -60,4 +65,8 @@ export const themes = [
   rose_pine,
   solarized,
   one_dark,
+  kanagawa,
+  everforest,
+  ayu,
+  night_owl,
 ] as Theme[];

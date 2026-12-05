@@ -1,10 +1,19 @@
 "use client";
 
-import type { Theme, ThemeMode } from "@skins/themes";
-import { select, useSelectedApp, useSelectedMode, useSelectedTheme } from "./selection";
+import { gradient as gradientOf, gradientCss, type Theme, type ThemeMode } from "@skins/themes";
+import { gradientTargets, isTarget } from "@skins/themes/adapters";
+import type { CSSProperties } from "react";
+import {
+  select,
+  useGradient,
+  useSelectedApp,
+  useSelectedMode,
+  useSelectedTheme,
+} from "./selection";
 import { TargetTabs, type TargetPanel } from "./target-tabs";
-import { ExportButtons, InstallCommand, InstallHint, useThemeFile } from "./export-controls";
-import { ModeToggle } from "./theme-controls";
+import { InstallCommand, InstallHint, useThemeFile } from "./export-controls";
+import { themeFilePath } from "@/lib/site";
+import { GradientToggle, ModeToggle } from "./theme-controls";
 import { themeVars } from "./theme";
 
 export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: TargetPanel[] }) {
@@ -12,33 +21,43 @@ export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: Tar
   const theme = themes.find((t) => t.id === themeId)!;
   const mode: ThemeMode = useSelectedMode();
   const app = useSelectedApp(panels.map((p) => p.id));
-  const file = useThemeFile(theme, mode, app);
+  const gradient = useGradient();
+  const hasGradient = isTarget(app) && gradientTargets.includes(app);
+  const showGradient = gradient && hasGradient;
+  const file = useThemeFile(theme, mode, app, showGradient);
+  // Read by the T3 Code and Ghostty previews; "none" keeps them solid.
+  const style = {
+    ...themeVars(theme.variants[mode]),
+    "--p-gradient": showGradient ? gradientCss(gradientOf(theme, mode)) : "none",
+  } as CSSProperties;
 
   return (
-    <div className="w-full" data-mode={mode} style={themeVars(theme.variants[mode])}>
+    <div className="w-full" data-mode={mode} style={style}>
       <TargetTabs
         panels={panels}
         active={app}
         onChange={(id) => select("app", id)}
         trailing={
           <>
+            <span aria-hidden className="mx-1 h-5 w-px bg-foreground/15" />
             <ModeToggle mode={mode} onChange={(m) => select("mode", m)} />
-            {file && (
-              <>
-                <span aria-hidden className="mx-2 h-5 w-px bg-foreground/15" />
-                <ExportButtons file={file} />
-              </>
+            {hasGradient && (
+              <GradientToggle
+                on={gradient}
+                onChange={(on) => select("gradient", on ? "1" : null)}
+              />
             )}
           </>
         }
         footer={
           <div className="flex max-w-full flex-col items-center gap-3">
-            <InstallCommand
-              theme={theme}
-              mode={mode}
-              tool={file && panels.find((p) => p.id === app)}
-            />
-            {file && <InstallHint file={file} />}
+            <InstallCommand theme={theme} mode={mode} gradient={showGradient} />
+            {file && (
+              <InstallHint
+                file={file}
+                href={themeFilePath(theme.id, app, mode) + (showGradient ? "/gradient" : "")}
+              />
+            )}
           </div>
         }
       />

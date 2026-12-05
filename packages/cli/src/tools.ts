@@ -59,8 +59,15 @@ export const tools: Tool[] = [
   },
 ];
 
-/** The file name every tool uses: skins-<theme>-<mode>, plus its extension. */
-export const slug = (theme: string, mode: Mode) => `skins-${theme}-${mode}`;
+/**
+ * The file name every tool uses: skins-<theme>-<mode>, with -gradient for the
+ * gradient variant, plus the tool's extension.
+ */
+export const slug = (theme: string, mode: Mode, gradient = false) =>
+  `skins-${theme}-${mode}${gradient ? "-gradient" : ""}`;
+
+/** The tools whose themes have a gradient variant. */
+export const hasGradient = (tool: Tool) => tool.id === "t3-code" || tool.id === "ghostty";
 
 /** Finds a command on PATH, or returns undefined. */
 export function which(bin: string): string | undefined {

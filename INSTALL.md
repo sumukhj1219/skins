@@ -21,6 +21,8 @@ For example, Dracula for Claude Code:
 mkdir -p ~/.claude/themes && curl -fsSL https://skins.sumukh.art/t/dracula/claude-code/dark -o ~/.claude/themes/skins-dracula-dark.json
 ```
 
+**Gradients:** T3 Code and Ghostty (1.2 or later) themes also come with a gradient background. Turn on **Gradient** on the site, run `npx skins-cli add <theme> --gradient`, or fetch `https://skins.sumukh.art/t/<theme>/<tool>/<mode>/gradient`. Ghostty's gradient theme needs its image beside it, from the same URL plus `.png`. Claude Code and Codex CLI themes can't have a gradient.
+
 Coding agents can read [`/llms.txt`](https://skins.sumukh.art/llms.txt), which lists every theme and the install steps for each tool.
 
 Claude Code and Codex CLI draw on your terminal's background, so pair them with the Ghostty theme of the same name for the full look.
@@ -28,4 +30,4 @@ Claude Code and Codex CLI draw on your terminal's background, so pair them with 
 ## Available themes
 
 - **Brands:** Supabase, Vercel, Claude, GitHub, Cloudflare, Netlify, Railway, Stripe, Tailwind CSS, Prisma, Neon, PlanetScale, MongoDB, Bun, Astro and Warp.
-- **Classics:** Vesper, Noir, Dracula, Nord, Gruvbox, Tokyo Night, Catppuccin, Rosé Pine, Solarized and One Dark.
+- **Classics:** Vesper, Noir, Dracula, Nord, Gruvbox, Tokyo Night, Catppuccin, Rosé Pine, Solarized, One Dark, Kanagawa, Everforest, Ayu and Night Owl.

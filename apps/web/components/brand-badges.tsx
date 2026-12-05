@@ -60,7 +60,7 @@ export function BrandBadges({
 function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-5">
-      <p className="text-xs tracking-[0.2em] text-muted uppercase">{label}</p>
+      <p className="text-sm font-medium text-muted">{label}</p>
       <ul className="flex max-w-5xl flex-wrap justify-center gap-1.5">{children}</ul>
     </div>
   );

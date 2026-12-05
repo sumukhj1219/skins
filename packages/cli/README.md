@@ -16,13 +16,14 @@ skins remove <theme>   # delete its files and unset it in Ghostty
 skins list             # list the themes
 ```
 
-| Option                                                   | What it does                                                       |
-| -------------------------------------------------------- | ------------------------------------------------------------------ |
-| `-m, --mode <mode>`                                      | `dark` (default), `light`, or `both` (Ghostty follows your system) |
-| `--claude-code`, `--codex-cli`, `--t3-code`, `--ghostty` | Only these tools, installed or not                                 |
-| `--all`                                                  | Every tool, installed or not                                       |
-| `--files-only`                                           | Only save theme files; don't change any settings                   |
-| `--dry-run`                                              | Show what would change, and change nothing                         |
+| Option                                                   | What it does                                                         |
+| -------------------------------------------------------- | -------------------------------------------------------------------- |
+| `-m, --mode <mode>`                                      | `dark` (default), `light`, or `both` (Ghostty follows your system)   |
+| `--claude-code`, `--codex-cli`, `--t3-code`, `--ghostty` | Only these tools, installed or not                                   |
+| `--all`                                                  | Every tool, installed or not                                         |
+| `--gradient`                                             | A gradient background for T3 Code and Ghostty 1.2+; others get solid |
+| `--files-only`                                           | Only save theme files; don't change any settings                     |
+| `--dry-run`                                              | Show what would change, and change nothing                           |
 
 ## What it changes
 
