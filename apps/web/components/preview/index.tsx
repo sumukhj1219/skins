@@ -10,9 +10,9 @@ import type { TargetPanel } from "./target-tabs";
 
 const panels: TargetPanel[] = [
   { id: "t3-code", label: "T3 Code", content: <T3CodePreview /> },
-  { id: "claude-code", label: "Claude Code", content: <ClaudeCodePreview /> },
-  { id: "ghostty", label: "Ghostty", content: <GhosttyPreview /> },
-  { id: "codex-cli", label: "Codex CLI", content: <CodexCliPreview /> },
+  { id: "claude-code", bleed: true, label: "Claude Code", content: <ClaudeCodePreview /> },
+  { id: "ghostty", bleed: true, label: "Ghostty", content: <GhosttyPreview /> },
+  { id: "codex-cli", bleed: true, label: "Codex CLI", content: <CodexCliPreview /> },
 ];
 
 export function PreviewSection() {
@@ -32,7 +32,7 @@ function PreviewSkeleton() {
   return (
     <div aria-hidden className="flex flex-col items-center gap-8">
       <div className="h-9 w-[34rem] max-w-full rounded-sm bg-badge" />
-      <div className="h-[720px] w-full bg-badge" />
+      <div className="h-[560px] w-full bg-badge sm:h-[720px]" />
     </div>
   );
 }

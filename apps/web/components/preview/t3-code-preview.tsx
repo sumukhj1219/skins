@@ -98,14 +98,16 @@ export function T3CodePreview() {
           className="relative flex min-w-0 flex-1 flex-col"
           style={{ backgroundImage: "var(--p-gradient)" }}
         >
-          <header className="flex h-11 shrink-0 items-center justify-between px-4">
-            <span className="flex items-center gap-2 text-(--p-text-muted)">
+          <header className="flex h-11 shrink-0 items-center justify-between gap-3 px-3 md:px-4">
+            <span className="flex min-w-0 items-center gap-2 whitespace-nowrap text-(--p-text-muted)">
+              {/* Narrow windows hide the sidebar behind a toggle, as T3 Code does. */}
+              <SidebarSimpleIcon size={15} className="shrink-0 md:hidden" />
               <ProjectBadge project={projects.api} />
-              {projects.api.name}
-              <span className="text-(--p-text-subtle)">/</span>
-              <span className="text-(--p-text-primary)">Migrate auth-core v2</span>
+              <span className="max-sm:hidden">{projects.api.name}</span>
+              <span className="text-(--p-text-subtle) max-sm:hidden">/</span>
+              <span className="truncate text-(--p-text-primary)">Migrate auth-core v2</span>
             </span>
-            <span className="flex items-center gap-1 text-(--p-text-muted)">
+            <span className="flex shrink-0 items-center gap-1 text-(--p-text-muted)">
               <span className="rounded-md bg-(--p-surface-hover) p-1 text-(--p-text-primary)">
                 <ArticleIcon size={14} />
               </span>
@@ -258,8 +260,8 @@ function GroupRow({ label, count }: { label: string; count: number }) {
 
 function Conversation() {
   return (
-    <div className="mx-auto flex min-h-0 w-full max-w-[600px] flex-1 flex-col px-4 pt-3">
-      <p className="ml-auto max-w-sm rounded-xl bg-(--p-surface-raised) px-3 py-2">
+    <div className="mx-auto flex min-h-0 w-full max-w-[600px] flex-1 flex-col px-3 pt-3 md:px-4">
+      <p className="ml-auto max-w-[85%] rounded-xl bg-(--p-surface-raised) px-3 py-2 sm:max-w-sm">
         Migrate api-gateway to auth-core v2 with 4 subagents
       </p>
 
@@ -294,10 +296,10 @@ function Conversation() {
 
       <p className="mt-4">Okay, splitting the migration across Claude, Codex, Muse and Gemini.</p>
 
-      <p className="mt-6 flex items-center gap-2 text-xs">
-        <SpinnerGapIcon size={13} className="text-(--p-text-muted)" />
+      <p className="mt-6 flex items-center gap-2 text-xs whitespace-nowrap">
+        <SpinnerGapIcon size={13} className="shrink-0 text-(--p-text-muted)" />
         Waiting on 4 subagents
-        <span className="truncate text-(--p-text-subtle)">
+        <span className="min-w-0 flex-1 truncate text-(--p-text-subtle)">
           {subagents.map((s) => s.task).join(", ")}
         </span>
         <span className="shrink-0">Stop</span>
@@ -308,9 +310,11 @@ function Conversation() {
 
 function Composer() {
   return (
-    <div className="mx-auto w-full max-w-[600px] shrink-0 px-4 pb-4">
+    <div className="mx-auto w-full max-w-[600px] shrink-0 px-3 pb-3 md:px-4 md:pb-4">
       <div className="rounded-xl border border-(--p-surface-border) bg-(--p-surface-raised) px-3.5 py-3">
-        <p className="text-(--p-text-muted)">Ask anything. @ files, $ skills, / commands</p>
+        <p className="truncate text-(--p-text-muted)">
+          Ask anything. @ files, $ skills, / commands
+        </p>
         <div className="mt-7 flex items-center justify-between text-(--p-text-muted)">
           <PaperclipIcon size={15} />
           <span className="flex items-center gap-3">
