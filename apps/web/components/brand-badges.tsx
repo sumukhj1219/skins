@@ -1,3 +1,4 @@
+import type { TargetId } from "@skins/themes/adapters";
 import type { ReactNode } from "react";
 import { badgeVariants } from "@/components/ui/badge";
 import { SlidingHighlight } from "@/components/ui/sliding-highlight";
@@ -13,6 +14,7 @@ export function BrandBadges({
   classics,
   strips,
   mode = "dark",
+  target = "t3-code",
   selected,
   onSelect,
 }: {
@@ -20,6 +22,8 @@ export function BrandBadges({
   classics: ClassicBadge[];
   strips: ThemeStrips;
   mode?: Mode;
+  /** The previewed tool: strips show the colors that tool uses. */
+  target?: TargetId;
   selected?: string;
   onSelect?: (id: string) => void;
 }) {
@@ -31,7 +35,7 @@ export function BrandBadges({
         available={available}
         onClick={available && onSelect ? () => onSelect(id) : undefined}
       >
-        <Strip colors={strips[id]?.[mode]} />
+        <Strip colors={strips[id]?.[target][mode]} />
         {label}
       </ThemeOption>
     </li>
@@ -45,16 +49,19 @@ export function BrandBadges({
     >
       {/* Shared backgrounds that glide between badges, across both groups. */}
       <SlidingHighlight selected={selected} />
-      <ul className="flex max-w-5xl flex-wrap justify-center gap-1.5">
+      <Group label="Brands">
         {brands.map(({ icon, theme }) => option(theme, icon.title, themeIds.includes(theme)))}
-      </ul>
+      </Group>
+      <Group label="Classics">{classics.map(({ id, name }) => option(id, name))}</Group>
+    </div>
+  );
+}
 
-      <div className="flex flex-col items-center gap-5">
-        <p className="text-xs tracking-[0.2em] text-muted uppercase">Classics</p>
-        <ul className="flex max-w-5xl flex-wrap justify-center gap-1.5">
-          {classics.map(({ id, name }) => option(id, name))}
-        </ul>
-      </div>
+function Group({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col items-center gap-5">
+      <p className="text-xs tracking-[0.2em] text-muted uppercase">{label}</p>
+      <ul className="flex max-w-5xl flex-wrap justify-center gap-1.5">{children}</ul>
     </div>
   );
 }
@@ -92,10 +99,14 @@ function ThemeOption({
 }
 
 // A row of the theme's own colors, sized in em so it matches the label's
-// font size; a neutral placeholder for themes not built yet.
+// font size; a neutral placeholder for themes not built yet. The faint
+// outline keeps a background swatch visible when it matches the page.
 function Strip({ colors }: { colors?: string[] }) {
   return (
-    <span aria-hidden className="flex h-[1em] w-[1.75em] shrink-0 overflow-hidden rounded-[3px]">
+    <span
+      aria-hidden
+      className="flex h-[1em] w-[1.75em] shrink-0 overflow-hidden rounded-[3px] outline outline-1 -outline-offset-1 outline-foreground/10"
+    >
       {(colors ?? ["var(--line)"]).map((c, i) => (
         <span key={i} className="flex-1" style={{ background: c }} />
       ))}

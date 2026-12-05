@@ -22,3 +22,9 @@ export function useSelectedTheme(themeIds: string[]) {
 export function useSelectedMode(): "dark" | "light" {
   return useSearchParams().get("mode") === "light" ? "light" : "dark";
 }
+
+/** The previewed tool; the first id (the first preview tab) by default. */
+export function useSelectedApp<T extends string>(appIds: readonly T[]): T {
+  const id = useSearchParams().get("app");
+  return appIds.find((a) => a === id) ?? appIds[0];
+}

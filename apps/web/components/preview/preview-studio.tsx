@@ -1,19 +1,17 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import type { Theme, ThemeMode } from "@skins/themes";
-import { select, useSelectedMode, useSelectedTheme } from "./selection";
+import { select, useSelectedApp, useSelectedMode, useSelectedTheme } from "./selection";
 import { TargetTabs, type TargetPanel } from "./target-tabs";
 import { ExportButtons, InstallCommand, InstallHint, useThemeFile } from "./export-controls";
 import { ModeToggle } from "./theme-controls";
 import { themeVars } from "./theme";
 
 export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: TargetPanel[] }) {
-  const params = useSearchParams();
   const themeId = useSelectedTheme(themes.map((t) => t.id));
   const theme = themes.find((t) => t.id === themeId)!;
   const mode: ThemeMode = useSelectedMode();
-  const app = panels.find((p) => p.id === params.get("app"))?.id ?? panels[0].id;
+  const app = useSelectedApp(panels.map((p) => p.id));
   const file = useThemeFile(theme, mode, app);
 
   return (

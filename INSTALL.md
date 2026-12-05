@@ -27,5 +27,5 @@ Claude Code and Codex CLI draw on your terminal's background, so pair them with 
 
 ## Available themes
 
-- **Brands:** Supabase, Vercel, Claude, GitHub, Cloudflare, Netlify, Railway, Fly.io, Docker, Stripe, Next.js, Tailwind CSS, Prisma, Firebase, Neon, PlanetScale, Upstash, MongoDB, Sentry, Clerk, Bun, Deno, Astro and Warp.
+- **Brands:** Supabase, Vercel, Claude, GitHub, Cloudflare, Netlify, Railway, Stripe, Tailwind CSS, Prisma, Neon, PlanetScale, MongoDB, Bun, Astro and Warp.
 - **Classics:** Vesper, Noir, Dracula, Nord, Gruvbox, Tokyo Night, Catppuccin, Rosé Pine, Solarized and One Dark.
