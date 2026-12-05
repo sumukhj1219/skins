@@ -5,6 +5,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { setTheme, themeValue, unsetTheme } from "./ghostty-config.ts";
+import { isThemeFile } from "./theme-file.ts";
 import {
   ghosttyConfigPath,
   isInstalled,
@@ -75,7 +76,10 @@ async function fetchThemes(): Promise<ThemeInfo[]> {
   return ((await res.json()) as { themes: ThemeInfo[] }).themes;
 }
 
+const isThemeId = (id: string) => /^[a-z0-9-]+$/.test(id);
+
 async function findTheme(id: string) {
+  if (!isThemeId(id)) throw new CliError(`"${id}" isn't a theme id. Run \`skins list\`.`);
   const themes = await fetchThemes();
   const theme = themes.find((t) => t.id === id);
   if (theme) return theme;
@@ -134,6 +138,14 @@ async function add(id: string, opts: Options) {
       })),
     ),
   );
+
+  const bad = files.find((file) => !isThemeFile(file.tool.id, file.content));
+  if (bad) {
+    throw new CliError(
+      `The ${bad.tool.name} file for ${theme.id} (${bad.mode}) doesn't look like a theme, so nothing was installed.\n` +
+        `Try again later, or report it at https://github.com/sumukhj1219/skins/issues.`,
+    );
+  }
 
   const verb = opts.dryRun ? "Would save" : "Saved";
   console.log(`${opts.dryRun ? "Dry run: installing" : "Installing"} ${theme.name}\n`);
@@ -195,7 +207,7 @@ async function add(id: string, opts: Options) {
 }
 
 function remove(id: string, opts: Options) {
-  if (!/^[a-z0-9-]+$/.test(id)) throw new CliError(`"${id}" isn't a theme id. Run \`skins list\`.`);
+  if (!isThemeId(id)) throw new CliError(`"${id}" isn't a theme id. Run \`skins list\`.`);
   const targets = opts.only.length ? opts.only : tools;
   const verb = opts.dryRun ? "Would delete" : "Deleted";
   let found = 0;

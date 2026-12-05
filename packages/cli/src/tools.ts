@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 
 export type Mode = "dark" | "light";
-type ToolId = "claude-code" | "codex-cli" | "ghostty" | "t3-code";
+export type ToolId = "claude-code" | "codex-cli" | "ghostty" | "t3-code";
 
 export type Tool = {
   id: ToolId;
