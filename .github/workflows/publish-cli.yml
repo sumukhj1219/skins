@@ -1,0 +1,59 @@
+name: Publish CLI
+
+# Publishes packages/cli to npm as skins-cli. Run it by pushing a tag that
+# matches the version in packages/cli/package.json, e.g. cli-v0.1.0, or by
+# hand from the Actions tab.
+#
+# Auth: npm trusted publishing (OIDC), so no token is stored. npm only lets a
+# package add a trusted publisher once it exists, so the first release uses
+# an NPM_TOKEN secret instead; delete the secret once trusted publishing is set up.
+
+on:
+  push:
+    tags: ["cli-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Lets npm verify this workflow (trusted publishing) and sign provenance.
+  id-token: write
+
+concurrency:
+  group: publish-cli
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish skins-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+
+      - name: Check the tag matches the version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(node -p "require('./packages/cli/package.json').version")
+          if [ "$GITHUB_REF_NAME" != "cli-v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match package version $version"
+            exit 1
+          fi
+
+      - run: pnpm --filter skins-cli test
+      - run: pnpm --filter skins-cli build
+
+      # pnpm pack swaps workspace:* versions for real ones; npm publishes the
+      # tarball, as npm is what speaks trusted publishing.
+      - name: Pack
+        working-directory: packages/cli
+        run: pnpm pack --pack-destination "$RUNNER_TEMP/pkg"
+
+      - name: Publish
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
+          fi
+          npm publish "$RUNNER_TEMP"/pkg/*.tgz --access public --provenance
