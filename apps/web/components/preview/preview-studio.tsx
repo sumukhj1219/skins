@@ -34,10 +34,14 @@ export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: Tar
           </>
         }
         footer={
-          <>
-            <InstallCommand theme={theme} mode={mode} />
+          <div className="flex max-w-full flex-col items-center gap-3">
+            <InstallCommand
+              theme={theme}
+              mode={mode}
+              tool={file && panels.find((p) => p.id === app)}
+            />
             {file && <InstallHint file={file} />}
-          </>
+          </div>
         }
       />
     </div>

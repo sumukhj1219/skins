@@ -70,35 +70,72 @@ export function ExportButtons({ file }: { file: ThemeFile }) {
 }
 
 /**
- * The one-line CLI install: it finds the user's tools itself, so the command
- * names the theme and mode but not the tool tab being previewed.
+ * The one-line CLI install. By default it covers every tool the CLI finds,
+ * so one theme matches everywhere; "Only <tool>" adds that tool's flag, for
+ * people who mix themes across tools.
  */
-export function InstallCommand({ theme, mode }: { theme: Theme; mode: ThemeMode }) {
-  const command = cliCommand(theme.id, mode);
+export function InstallCommand({
+  theme,
+  mode,
+  tool,
+}: {
+  theme: Theme;
+  mode: ThemeMode;
+  tool?: { id: string; label: string };
+}) {
+  const [onlyTool, setOnlyTool] = useState(false);
+  const scoped = onlyTool && tool !== undefined;
+  const command = cliCommand(theme.id, mode, scoped ? tool.id : undefined);
   const { copied, copy } = useCopy(command, command);
+  const option = (selected: boolean) =>
+    cn(badgeVariants({ selected }), "h-7 rounded-lg px-2.5 text-xs");
+
+  // A fragment: the parent's install block spaces the switch, command and hint.
   return (
-    <div className="flex max-w-full items-center gap-1 rounded-xl border border-badge-border bg-badge py-1 pr-1 pl-3">
-      <TerminalIcon size={16} aria-hidden className="shrink-0 text-muted" />
-      <code className="min-w-0 overflow-x-auto px-2 font-mono text-sm whitespace-nowrap text-foreground">
-        {command}
-      </code>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={copied ? "Copied" : "Copy install command"}
-        title="Copy command"
-        className={cn(badgeVariants(), "h-8 shrink-0 px-2.5")}
-      >
-        <CopyIconSwap copied={copied} />
-      </button>
-    </div>
+    <>
+      {tool && (
+        <div role="group" aria-label="Install for" className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-pressed={!scoped}
+            onClick={() => setOnlyTool(false)}
+            className={option(!scoped)}
+          >
+            All my tools
+          </button>
+          <button
+            type="button"
+            aria-pressed={scoped}
+            onClick={() => setOnlyTool(true)}
+            className={option(scoped)}
+          >
+            Only {tool.label}
+          </button>
+        </div>
+      )}
+      <div className="flex max-w-full items-center gap-1 rounded-xl border border-badge-border bg-badge py-1 pr-1 pl-3">
+        <TerminalIcon size={16} aria-hidden className="shrink-0 text-muted" />
+        <code className="min-w-0 overflow-x-auto px-2 font-mono text-sm whitespace-nowrap text-foreground">
+          {command}
+        </code>
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={copied ? "Copied" : "Copy install command"}
+          title="Copy command"
+          className={cn(badgeVariants(), "h-8 shrink-0 px-2.5")}
+        >
+          <CopyIconSwap copied={copied} />
+        </button>
+      </div>
+    </>
   );
 }
 
 export function InstallHint({ file }: { file: ThemeFile }) {
   const { path, then } = file.install;
   return (
-    <p className="text-center text-sm text-balance text-foreground/60">
+    <p className="text-center text-sm/6 text-balance text-foreground/60">
       {path ? (
         <>
           Or by hand: save to <Code>{path}</Code>, then {then}.
