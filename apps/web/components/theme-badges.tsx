@@ -1,7 +1,13 @@
 "use client";
 
 import { BrandBadges } from "@/components/brand-badges";
-import { select, useSelectedMode, useSelectedTheme } from "@/components/preview/selection";
+import { adapters, type TargetId } from "@skins/themes/adapters";
+import {
+  select,
+  useSelectedApp,
+  useSelectedMode,
+  useSelectedTheme,
+} from "@/components/preview/selection";
 import type { ClassicBadge, ThemeStrips } from "@/lib/classics";
 
 export function ThemeBadges({
@@ -19,6 +25,7 @@ export function ThemeBadges({
       classics={classics}
       strips={strips}
       mode={useSelectedMode()}
+      target={useSelectedApp(Object.keys(adapters) as TargetId[])}
       selected={useSelectedTheme(themeIds)}
       onSelect={(id) => select("theme", id)}
     />

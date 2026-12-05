@@ -6,7 +6,7 @@
  *   node scripts/test-adapters.ts [outDir]
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { adapters } from "../src/adapters/index.ts";
+import { adapters, swatches, type TargetId } from "../src/adapters/index.ts";
 import { themeSchema, type Theme } from "../src/schema.ts";
 
 const dir = new URL("../themes/", import.meta.url);
@@ -24,6 +24,11 @@ for (const theme of themes) {
     for (const [target, adapt] of Object.entries(adapters)) {
       const file = adapt(theme, mode);
       const where = `${target} ${theme.id} ${mode}`;
+      // The site's color strip may only show colors this file really uses.
+      const content = file.content.toLowerCase();
+      for (const color of swatches(theme, mode, target as TargetId)) {
+        if (!content.includes(color)) fail(`${where}: swatch ${color} isn't used in the file`);
+      }
       if (out) {
         mkdirSync(`${out}/${target}`, { recursive: true });
         writeFileSync(`${out}/${target}/${file.filename}`, file.content);

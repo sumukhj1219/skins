@@ -1,28 +1,26 @@
-import { themes, type ThemeMode, type ThemeTokens } from "@skins/themes";
+import { themes, type Theme, type ThemeMode } from "@skins/themes";
+import { adapters, swatches, type TargetId } from "@skins/themes/adapters";
+
+const targetIds = Object.keys(adapters) as TargetId[];
 
 export type ClassicBadge = {
   id: string;
   name: string;
 };
 
-// Colors shown as a strip in each theme's badge: the accent and the syntax
-// colors the theme actually uses, without repeats. The theme's background is
-// left out: with no outline on the strip, dark backgrounds would vanish into
-// the page.
-export type ThemeStrips = Record<string, Record<ThemeMode, string[]>>;
+// Colors shown as a strip in each theme's badge, per tool: only colors that
+// tool's theme file uses (see swatches in @skins/themes/adapters).
+export type ThemeStrips = Record<string, Record<TargetId, Record<ThemeMode, string[]>>>;
 
-// Each color appears once: many themes reuse the accent for functions.
-const strip = (v: ThemeTokens) => [
-  ...new Set(
-    [v.accent.base, v.syntax.keyword, v.syntax.string, v.syntax.function].map((c) =>
-      c.toLowerCase(),
-    ),
-  ),
-];
+const byTool = (theme: Theme) =>
+  Object.fromEntries(
+    targetIds.map((target) => [
+      target,
+      { dark: swatches(theme, "dark", target), light: swatches(theme, "light", target) },
+    ]),
+  ) as Record<TargetId, Record<ThemeMode, string[]>>;
 
-export const themeStrips: ThemeStrips = Object.fromEntries(
-  themes.map((t) => [t.id, { dark: strip(t.variants.dark), light: strip(t.variants.light) }]),
-);
+export const themeStrips: ThemeStrips = Object.fromEntries(themes.map((t) => [t.id, byTool(t)]));
 
 export const classics: ClassicBadge[] = themes
   .filter((t) => t.category === "classic")
