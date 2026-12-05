@@ -31,7 +31,7 @@ import warp from "../themes/warp.json";
 import type { Theme } from "./schema";
 
 export type { Theme, ThemeMode, ThemeTokens } from "./schema";
-export { gradient, gradientCss, type Gradient } from "./gradient.ts";
+export { gradient, gradientBackground, type Gradient } from "./gradient.ts";
 
 /**
  * All bundled themes: brands first (in badge order), then classics. The first

@@ -3,38 +3,42 @@ import { AA_BODY, contrast } from "./contrast.ts";
 import type { Theme, ThemeMode } from "./schema.ts";
 
 /**
- * A theme's optional gradient background: a glow of the accent in the top
- * left corner, the editor background through the middle, and a hint of the
- * keyword color in the bottom right. One definition drives T3 Code's CSS,
- * Ghostty's background image and the site's preview.
+ * A theme's optional gradient background: a soft glow of the accent from the
+ * top left corner, fading into the editor background by `at` (0 to 1) of the
+ * way across. One definition drives T3 Code's CSS, Ghostty's background image
+ * and the site's preview.
  */
-export type Gradient = { angle: number; stops: [string, string, string] };
+export type Gradient = { angle: number; from: string; to: string; at: number };
 
 /**
- * The tint starts strong and backs off until the muted text still passes WCAG
- * AA on every stop, so a gradient never costs readability.
+ * The glow starts strong and backs off until body and muted text still pass
+ * WCAG AA on it, so a gradient never costs readability.
  */
 export function gradient(theme: Theme, mode: ThemeMode): Gradient {
   const t = theme.variants[mode];
-  const dark = mode === "dark";
   const base = t.surface.base;
   for (let strength = 1; ; strength -= 0.1) {
-    const stops: Gradient["stops"] = [
-      mix(base, t.accent.base, (dark ? 0.3 : 0.2) * strength),
-      base,
-      mix(base, t.syntax.keyword, (dark ? 0.18 : 0.12) * strength),
-    ];
-    const readable = stops.every(
-      (stop) =>
-        contrast(t.text.muted, stop) >= AA_BODY && contrast(t.text.primary, stop) >= AA_BODY,
-    );
-    if (readable || strength <= 0.1) return { angle: 135, stops };
+    const from = mix(base, t.accent.base, (mode === "dark" ? 0.32 : 0.22) * strength);
+    const readable =
+      contrast(t.text.muted, from) >= AA_BODY && contrast(t.text.primary, from) >= AA_BODY;
+    if (readable || strength <= 0.1) return { angle: 135, from, to: base, at: 0.7 };
   }
 }
 
-/** The gradient as a CSS background value. */
-export const gradientCss = ({ angle, stops }: Gradient) =>
-  `linear-gradient(${angle}deg, ${stops[0]} 0%, ${stops[1]} 55%, ${stops[2]} 100%)`;
+/** The gradient as a CSS image, blended in OKLab so it fades evenly. */
+export const gradientCss = ({ angle, from, to, at }: Gradient) =>
+  `linear-gradient(${angle}deg in oklab, ${from} 0%, ${to} ${Math.round(at * 100)}%)`;
+
+/**
+ * A faint, tiling grain over the gradient. Screens show colors in 256 steps,
+ * so a slow fade between close colors shows bands; the grain breaks them up
+ * (dithering) without being visible itself. A data: URI, as T3 Code themes
+ * can't load files.
+ */
+const grainUrl = () => `url("data:image/png;base64,${btoa(String.fromCharCode(...grainPng()))}")`;
+
+/** Grain over gradient: a CSS background-image value. */
+export const gradientBackground = (g: Gradient) => `${grainUrl()}, ${gradientCss(g)}`;
 
 // --- PNG ---------------------------------------------------------------------
 
@@ -89,6 +93,62 @@ function zlibStored(raw: Uint8Array) {
   return out;
 }
 
+/** Encodes 8-bit pixels as a PNG: RGB (3 channels) or RGBA (4). */
+function png(
+  width: number,
+  height: number,
+  channels: 3 | 4,
+  pixel: (x: number, y: number) => number[],
+) {
+  const stride = 1 + width * channels;
+  const raw = new Uint8Array(height * stride);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) raw.set(pixel(x, y), y * stride + 1 + x * channels);
+  }
+  const header = new Uint8Array(13);
+  const view = new DataView(header.buffer);
+  view.setUint32(0, width);
+  view.setUint32(4, height);
+  header.set([8, channels === 3 ? 2 : 6, 0, 0, 0], 8); // 8-bit, no interlace
+  const parts = [
+    new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk("IHDR", header),
+    chunk("IDAT", zlibStored(raw)),
+    chunk("IEND", new Uint8Array()),
+  ];
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let at = 0;
+  for (const p of parts) {
+    out.set(p, at);
+    at += p.length;
+  }
+  return out;
+}
+
+/** A seeded random number generator (mulberry32), so the grain never changes. */
+function random(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** A 32×32 tile of white and black specks, each at most ~2% opaque. */
+function grainPng() {
+  const next = random(7);
+  return png(32, 32, 4, () => {
+    const v = next();
+    return [
+      v < 0.5 ? 0 : 255,
+      v < 0.5 ? 0 : 255,
+      v < 0.5 ? 0 : 255,
+      Math.round(Math.abs(v - 0.5) * 12),
+    ];
+  });
+}
+
 /**
  * The gradient as a small RGB PNG, for Ghostty's background-image (stretched
  * to the window, which keeps it smooth). Pure JavaScript, so it runs in the
@@ -100,36 +160,10 @@ export function gradientPng(g: Gradient, width = 160, height = 100): Uint8Array<
   const [dx, dy] = [Math.sin(rad), -Math.cos(rad)];
   const half = (Math.abs(dx) * width + Math.abs(dy) * height) / 2;
   const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  const [c0, c1, c2] = g.stops.map(rgb);
-
-  const raw = new Uint8Array(height * (1 + width * 3));
-  for (let y = 0; y < height; y++) {
-    const row = y * (1 + width * 3);
-    for (let x = 0; x < width; x++) {
-      const p = ((x + 0.5 - width / 2) * dx + (y + 0.5 - height / 2) * dy) / (2 * half) + 0.5;
-      const [from, to, t] = p < 0.55 ? [c0, c1, p / 0.55] : [c1, c2, (p - 0.55) / 0.45];
-      const k = Math.min(1, Math.max(0, t));
-      for (let i = 0; i < 3; i++)
-        raw[row + 1 + x * 3 + i] = Math.round(from[i] + (to[i] - from[i]) * k);
-    }
-  }
-
-  const header = new Uint8Array(13);
-  const view = new DataView(header.buffer);
-  view.setUint32(0, width);
-  view.setUint32(4, height);
-  header.set([8, 2, 0, 0, 0], 8); // 8-bit RGB, no interlace
-  const parts = [
-    new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-    chunk("IHDR", header),
-    chunk("IDAT", zlibStored(raw)),
-    chunk("IEND", new Uint8Array()),
-  ];
-  const png = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
-  let at = 0;
-  for (const p of parts) {
-    png.set(p, at);
-    at += p.length;
-  }
-  return png;
+  const [from, to] = [rgb(g.from), rgb(g.to)];
+  return png(width, height, 3, (x, y) => {
+    const p = ((x + 0.5 - width / 2) * dx + (y + 0.5 - height / 2) * dy) / (2 * half) + 0.5;
+    const k = Math.min(1, Math.max(0, p / g.at));
+    return from.map((c, i) => Math.round(c + (to[i] - c) * k));
+  });
 }

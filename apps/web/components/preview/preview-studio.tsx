@@ -1,6 +1,11 @@
 "use client";
 
-import { gradient as gradientOf, gradientCss, type Theme, type ThemeMode } from "@skins/themes";
+import {
+  gradient as gradientOf,
+  gradientBackground,
+  type Theme,
+  type ThemeMode,
+} from "@skins/themes";
 import { gradientTargets, isTarget } from "@skins/themes/adapters";
 import type { CSSProperties } from "react";
 import {
@@ -28,7 +33,7 @@ export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: Tar
   // Read by the T3 Code and Ghostty previews; "none" keeps them solid.
   const style = {
     ...themeVars(theme.variants[mode]),
-    "--p-gradient": showGradient ? gradientCss(gradientOf(theme, mode)) : "none",
+    "--p-gradient": showGradient ? gradientBackground(gradientOf(theme, mode)) : "none",
   } as CSSProperties;
 
   return (

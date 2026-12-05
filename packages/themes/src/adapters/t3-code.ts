@@ -15,9 +15,20 @@ export const t3Code: Adapter = (theme, mode, options = {}) => {
     canvas: t.surface.base,
     accent: t.accent.base,
     colors: { terminalSelection: t.surface.selection, error: t.status.error },
-    // T3 Code's documented hook for a custom conversation background.
+    // The whole area beside the sidebar; the header and conversation, and the
+    // inset's full-size inner layer, let it show. T3 Code's own grain stays on
+    // top (it hides the banding a slow fade shows); each layer gets its own
+    // size, as T3 sets one for the grain.
     ...(options.gradient && {
-      css: `[data-workspace-area="conversation"] { background: ${gradientCss(gradient(theme, mode))}; }`,
+      css: [
+        `[data-slot="sidebar-inset"] {`,
+        `  background-color: ${t.surface.base};`,
+        `  background-image: var(--surface-grain, none), ${gradientCss(gradient(theme, mode))};`,
+        `  background-size: var(--surface-grain-size, auto), 100% 100%;`,
+        `  background-repeat: repeat, no-repeat;`,
+        `}`,
+        `[data-slot="sidebar-inset"] > .bg-background, [data-chat-header], [data-workspace-area="conversation"] { background: transparent !important; }`,
+      ].join("\n"),
     }),
   };
   return {

@@ -67,7 +67,8 @@ for (const theme of themes) {
   for (const mode of ["dark", "light"] as const) {
     const where = `gradient ${theme.id} ${mode}`;
     const t = theme.variants[mode];
-    for (const stop of gradient(theme, mode).stops) {
+    const g = gradient(theme, mode);
+    for (const stop of [g.from, g.to]) {
       for (const text of [t.text.primary, t.text.muted]) {
         if (contrast(text, stop) < AA_BODY) fail(`${where}: ${text} on ${stop} fails AA`);
       }
