@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, CopyIcon, DownloadSimpleIcon, TerminalIcon } from "@phosphor-icons/react";
+import { CheckIcon, CopyIcon, TerminalIcon } from "@phosphor-icons/react";
 import type { Theme, ThemeMode } from "@skins/themes";
 import { adapters, isTarget, type ThemeFile } from "@skins/themes/adapters";
 import { useEffect, useState } from "react";
@@ -9,8 +9,8 @@ import { IconSwap } from "@/components/ui/icon-swap";
 import { cn } from "@/lib/cn";
 import { cliCommand } from "@/lib/site";
 
-export function useThemeFile(theme: Theme, mode: ThemeMode, target: string) {
-  return isTarget(target) ? adapters[target](theme, mode) : undefined;
+export function useThemeFile(theme: Theme, mode: ThemeMode, target: string, gradient = false) {
+  return isTarget(target) ? adapters[target](theme, mode, { gradient }) : undefined;
 }
 
 /** Copies text and shows "Copied" briefly; a new `source` clears it. */
@@ -43,107 +43,75 @@ function CopyIconSwap({ copied }: { copied: boolean }) {
   );
 }
 
-export function ExportButtons({ file }: { file: ThemeFile }) {
-  // A new file (other theme, mode or tool) clears the "Copied" state.
-  const { copied, copy } = useCopy(file.content, file);
-
-  function download() {
-    const url = URL.createObjectURL(new Blob([file.content], { type: file.mimeType }));
-    const link = Object.assign(document.createElement("a"), { href: url, download: file.filename });
-    link.click();
-    URL.revokeObjectURL(url);
-  }
-
-  const button = cn(badgeVariants(), "h-9 px-3");
-  return (
-    <>
-      <button type="button" onClick={copy} className={button} aria-live="polite">
-        <CopyIconSwap copied={copied} />
-        {copied ? "Copied" : "Copy"}
-      </button>
-      <button type="button" onClick={download} className={button} title={file.filename}>
-        <DownloadSimpleIcon size={16} />
-        Download
-      </button>
-    </>
-  );
-}
-
 /**
- * The one-line CLI install. By default it covers every tool the CLI finds,
- * so one theme matches everywhere; "Only <tool>" adds that tool's flag, for
- * people who mix themes across tools.
+ * The one-line CLI install: it covers every tool the CLI finds, so one theme
+ * matches everywhere.
  */
 export function InstallCommand({
   theme,
   mode,
-  tool,
+  gradient = false,
 }: {
   theme: Theme;
   mode: ThemeMode;
-  tool?: { id: string; label: string };
+  /** Ask for gradients: the CLI gives them to the tools that have one. */
+  gradient?: boolean;
 }) {
-  const [onlyTool, setOnlyTool] = useState(false);
-  const scoped = onlyTool && tool !== undefined;
-  const command = cliCommand(theme.id, mode, scoped ? tool.id : undefined);
+  const command = cliCommand(theme.id, mode, gradient);
   const { copied, copy } = useCopy(command, command);
-  const option = (selected: boolean) =>
-    cn(badgeVariants({ selected }), "h-7 rounded-lg px-2.5 text-xs");
-
-  // A fragment: the parent's install block spaces the switch, command and hint.
   return (
-    <>
-      {tool && (
-        <div role="group" aria-label="Install for" className="flex items-center gap-1">
-          <button
-            type="button"
-            aria-pressed={!scoped}
-            onClick={() => setOnlyTool(false)}
-            className={option(!scoped)}
-          >
-            All my tools
-          </button>
-          <button
-            type="button"
-            aria-pressed={scoped}
-            onClick={() => setOnlyTool(true)}
-            className={option(scoped)}
-          >
-            Only {tool.label}
-          </button>
-        </div>
-      )}
-      <div className="flex max-w-full items-center gap-1 rounded-xl border border-badge-border bg-badge py-1 pr-1 pl-3">
-        <TerminalIcon size={16} aria-hidden className="shrink-0 text-muted" />
-        <code className="min-w-0 overflow-x-auto px-2 font-mono text-sm whitespace-nowrap text-foreground">
-          {command}
-        </code>
-        <button
-          type="button"
-          onClick={copy}
-          aria-label={copied ? "Copied" : "Copy install command"}
-          title="Copy command"
-          className={cn(badgeVariants(), "h-8 shrink-0 px-2.5")}
-        >
-          <CopyIconSwap copied={copied} />
-        </button>
-      </div>
-    </>
+    <div className="flex max-w-full items-center gap-1 rounded-xl border border-badge-border bg-badge py-1 pr-1 pl-3">
+      <TerminalIcon size={16} aria-hidden className="shrink-0 text-muted" />
+      <code className="min-w-0 overflow-x-auto px-2 font-mono text-sm whitespace-nowrap text-foreground">
+        {command}
+      </code>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={copied ? "Copied" : "Copy install command"}
+        title="Copy command"
+        className={cn(badgeVariants(), "h-8 shrink-0 px-2.5")}
+      >
+        <CopyIconSwap copied={copied} />
+      </button>
+    </div>
   );
 }
 
-export function InstallHint({ file }: { file: ThemeFile }) {
+/**
+ * Installing without the CLI: links to the theme file (and Ghostty's gradient
+ * image), where to save them, and what to do next.
+ */
+export function InstallHint({ file, href }: { file: ThemeFile; href: string }) {
   const { path, then } = file.install;
+  const link = (url: string, filename: string) => (
+    <a
+      href={url}
+      download={filename}
+      className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+    >
+      {filename}
+    </a>
+  );
+  const theme = link(href, file.filename);
+  const folder = path?.slice(0, path.lastIndexOf("/") + 1);
   return (
-    <p className="text-center text-sm/6 text-balance text-foreground/60">
-      {path ? (
-        <>
-          Or by hand: save to <Code>{path}</Code>, then {then}.
-        </>
-      ) : (
-        <>Or by hand: {then}.</>
-      )}
-    </p>
+    <details className="group flex max-w-2xl flex-col items-center text-center text-sm/6 text-foreground/60">
+      <summary className="cursor-pointer list-none text-muted transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+        Install manually
+      </summary>
+      <p className="mt-2 text-balance">
+        Download {theme}
+        {file.image && <> and {link(`${href}.png`, file.image.filename)}</>}
+        {path && (
+          <>
+            {" "}
+            into <Code>{folder ?? path}</Code>
+          </>
+        )}
+        , then {then}.
+      </p>
+    </details>
   );
 }
 

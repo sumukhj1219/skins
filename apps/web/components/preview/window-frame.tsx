@@ -20,18 +20,24 @@ export function WindowFrame({
   title,
   titleBar,
   seamless = false,
+  gradient = false,
   children,
 }: {
   title?: string;
   titleBar?: ReactNode;
   /** Title bar in the content's background with no divider, as terminals draw it. */
   seamless?: boolean;
+  /** Paint the theme's gradient (--p-gradient) behind the whole window, as Ghostty does. */
+  gradient?: boolean;
   children: ReactNode;
 }) {
   return (
     <div
       className="relative flex h-full flex-col overflow-hidden rounded-sm bg-(--p-surface-base) text-(--p-text-primary) shadow-[0_0_0_0.5px_var(--p-window-edge),0_32px_80px_-12px_rgb(0_0_0/0.5),0_12px_24px_-8px_rgb(0_0_0/0.2)]"
-      style={{ fontFamily: macFontStack }}
+      style={{
+        fontFamily: macFontStack,
+        backgroundImage: gradient ? "var(--p-gradient)" : undefined,
+      }}
     >
       <div
         className={cn(

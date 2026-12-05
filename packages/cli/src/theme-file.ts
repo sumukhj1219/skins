@@ -22,11 +22,18 @@ function isJsonObject(content: string) {
  * hold the color keys Skins writes; `pnpm --filter skins-cli test` checks
  * every theme the adapters make still passes.
  */
-export function isThemeFile(tool: ToolId, content: string): boolean {
+export function isThemeFile(tool: ToolId, content: string, image?: string): boolean {
   if (content.length > 256 * 1024) return false;
   switch (tool) {
-    case "ghostty":
-      return content.split("\n").every((line) => line === "" || ghosttyLine.test(line));
+    case "ghostty": {
+      // A gradient theme may also point at its own image, and nothing else.
+      const imageLines = image
+        ? [`background-image = ${image}`, "background-image-fit = stretch"]
+        : [];
+      return content
+        .split("\n")
+        .every((line) => line === "" || ghosttyLine.test(line) || imageLines.includes(line));
+    }
     case "codex-cli":
       return (
         content.startsWith("<?xml") &&
@@ -38,3 +45,9 @@ export function isThemeFile(tool: ToolId, content: string): boolean {
       return isJsonObject(content);
   }
 }
+
+const pngSignature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+/** Whether downloaded bytes are a PNG of a sensible size (Ghostty's gradient). */
+export const isPng = (bytes: Uint8Array) =>
+  bytes.length < 1024 * 1024 && pngSignature.every((b, i) => bytes[i] === b);

@@ -1,5 +1,5 @@
 import { themes, type Theme } from "@skins/themes";
-import { adapters, type TargetId } from "@skins/themes/adapters";
+import { adapters, gradientTargets, type TargetId } from "@skins/themes/adapters";
 import { repoUrl, siteUrl, themeFilePath } from "@/lib/site";
 
 const tools: { id: TargetId; name: string; note?: string; extra?: string[] }[] = [
@@ -70,6 +70,10 @@ Every theme is available for every tool as a plain file, ready to save:
 - \`<mode>\`: dark or light
 
 Each file is named \`skins-<theme>-<mode>\` with the tool's extension. The examples below install \`${example.id}\` in dark mode; swap in any theme and mode.
+
+Gradient variants exist for ${gradientTargets.join(" and ")}: \`${siteUrl}/t/<theme>/<tool>/<mode>/gradient\`, named \`skins-<theme>-<mode>-gradient\`. Ghostty's (1.2 or later) also needs its background image saved in the same folder: the same URL plus \`.png\`.
+
+Or let the CLI do it: \`npx skins-cli add <theme>\` finds the installed tools and installs for each (\`--gradient\`, \`--mode light\`, \`--ghostty\` and so on).
 
 ## Install
 

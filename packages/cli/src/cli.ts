@@ -5,9 +5,10 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { setTheme, themeValue, unsetTheme } from "./ghostty-config.ts";
-import { isThemeFile } from "./theme-file.ts";
+import { isPng, isThemeFile } from "./theme-file.ts";
 import {
   ghosttyConfigPath,
+  hasGradient,
   isInstalled,
   slug,
   tools,
@@ -28,6 +29,8 @@ Usage
 Options
   -m, --mode <mode>      dark (default), light, or both. With both, Ghostty
                          follows your system's light or dark setting
+  --gradient             A gradient background, for T3 Code and Ghostty
+                         (1.2 or later); other tools get the solid theme
   --claude-code, --codex-cli, --t3-code, --ghostty
                          Only these tools, installed or not
   --all                  Every tool, installed or not
@@ -39,6 +42,7 @@ Options
 Examples
   skins add dracula
   skins add tokyo-night --mode both --ghostty
+  skins add kanagawa --gradient
 
 Browse and preview themes at ${site}`;
 
@@ -49,6 +53,7 @@ type Options = {
   modes: Mode[];
   only: Tool[];
   all: boolean;
+  gradient: boolean;
   filesOnly: boolean;
   dryRun: boolean;
 };
@@ -105,7 +110,7 @@ function pickTools(opts: Options) {
   return found;
 }
 
-function write(file: string, content: string, opts: Options) {
+function write(file: string, content: string | Uint8Array, opts: Options) {
   if (opts.dryRun) return;
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, content);
@@ -130,16 +135,34 @@ async function add(id: string, opts: Options) {
   // Download everything first, so a network error leaves nothing half done.
   const files = await Promise.all(
     targets.flatMap((tool) =>
-      opts.modes.map(async (mode) => ({
-        tool,
-        mode,
-        path: path.join(tool.themesDir(), slug(theme.id, mode) + tool.ext),
-        content: await (await get(`${site}/t/${theme.id}/${tool.id}/${mode}`)).text(),
-      })),
+      opts.modes.map(async (mode) => {
+        const gradient = opts.gradient && hasGradient(tool);
+        const name = slug(theme.id, mode, gradient);
+        const url = `${site}/t/${theme.id}/${tool.id}/${mode}${gradient ? "/gradient" : ""}`;
+        const image =
+          gradient && tool.id === "ghostty"
+            ? {
+                name: `${name}.png`,
+                bytes: new Uint8Array(await (await get(`${url}.png`)).arrayBuffer()),
+              }
+            : undefined;
+        return {
+          tool,
+          mode,
+          name,
+          path: path.join(tool.themesDir(), name + tool.ext),
+          content: await (await get(url)).text(),
+          image,
+        };
+      }),
     ),
   );
 
-  const bad = files.find((file) => !isThemeFile(file.tool.id, file.content));
+  const bad = files.find(
+    (file) =>
+      !isThemeFile(file.tool.id, file.content, file.image?.name) ||
+      (file.image && !isPng(file.image.bytes)),
+  );
   if (bad) {
     throw new CliError(
       `The ${bad.tool.name} file for ${theme.id} (${bad.mode}) doesn't look like a theme, so nothing was installed.\n` +
@@ -153,11 +176,20 @@ async function add(id: string, opts: Options) {
   for (const tool of targets) {
     console.log(tool.name);
     const hadThemesDir = existsSync(tool.themesDir());
-    for (const file of files.filter((f) => f.tool === tool)) {
+    const own = files.filter((f) => f.tool === tool);
+    for (const file of own) {
       write(file.path, file.content, opts);
       done(`${verb} ${tilde(file.path)}`);
+      if (file.image) {
+        const imagePath = path.join(tool.themesDir(), file.image.name);
+        write(imagePath, file.image.bytes, opts);
+        done(`${verb} ${tilde(imagePath)}`);
+      }
     }
-    const names = opts.modes.map((mode) => slug(theme.id, mode));
+    if (opts.gradient && !hasGradient(tool)) {
+      next(`${tool.name} themes can't have a gradient, so this is the solid theme`);
+    }
+    const names = own.map((f) => f.name);
 
     if (tool.id === "claude-code") {
       next(
@@ -169,10 +201,8 @@ async function add(id: string, opts: Options) {
       next(`Run /theme in Codex and pick ${names.join(" or ")}`);
       next("Codex uses your terminal's colors elsewhere, so pair it with the Ghostty theme");
     } else if (tool.id === "ghostty") {
-      const value = themeValue(
-        opts.modes.includes("light") ? slug(theme.id, "light") : undefined,
-        opts.modes.includes("dark") ? slug(theme.id, "dark") : undefined,
-      );
+      const named = (mode: Mode) => own.find((f) => f.mode === mode)?.name;
+      const value = themeValue(named("light"), named("dark"));
       if (opts.filesOnly) {
         next(`Set theme = ${value} in your Ghostty config`);
       } else {
@@ -213,8 +243,13 @@ function remove(id: string, opts: Options) {
   let found = 0;
 
   for (const tool of targets) {
-    for (const mode of ["dark", "light"] as const) {
-      const file = path.join(tool.themesDir(), slug(id, mode) + tool.ext);
+    const variants = (["dark", "light"] as const).flatMap((mode) => [
+      slug(id, mode) + tool.ext,
+      slug(id, mode, true) + tool.ext,
+      ...(tool.id === "ghostty" ? [slug(id, mode, true) + ".png"] : []),
+    ]);
+    for (const name of variants) {
+      const file = path.join(tool.themesDir(), name);
       if (!existsSync(file)) continue;
       if (!opts.dryRun) rmSync(file);
       done(`${verb} ${tilde(file)}`);
@@ -267,6 +302,7 @@ async function main(argv: string[]) {
       options: {
         mode: { type: "string", short: "m", default: "dark" },
         all: { type: "boolean", default: false },
+        gradient: { type: "boolean", default: false },
         "files-only": { type: "boolean", default: false },
         "dry-run": { type: "boolean", default: false },
         help: { type: "boolean", short: "h", default: false },
@@ -290,6 +326,7 @@ async function main(argv: string[]) {
     modes: mode === "both" ? ["dark", "light"] : [mode],
     only: tools.filter((t) => (values as Record<string, unknown>)[t.id]),
     all: Boolean(values.all),
+    gradient: Boolean(values.gradient),
     filesOnly: Boolean(values["files-only"]),
     dryRun: Boolean(values["dry-run"]),
   };

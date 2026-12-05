@@ -1,3 +1,4 @@
+import { gradient, gradientPng } from "../gradient.ts";
 import { names, tokens, type Adapter } from "./types.ts";
 
 const ansi = [
@@ -23,9 +24,10 @@ const ansi = [
  * Ghostty theme file: plain `key = value` config lines, saved under
  * ~/.config/ghostty/themes/. See ghostty.org/docs/features/theme.
  */
-export const ghostty: Adapter = (theme, mode) => {
+export const ghostty: Adapter = (theme, mode, options = {}) => {
   const t = tokens(theme, mode);
-  const { slug } = names(theme, mode);
+  const { slug } = names(theme, mode, options.gradient);
+  const image = `${slug}.png`;
   const lines = [
     `# ${theme.name} (${mode}) by Skins. Unofficial, inspired by ${theme.inspiredBy}.`,
     ...ansi.map((name, i) => `palette = ${i}=${t.terminal[name]}`),
@@ -35,6 +37,8 @@ export const ghostty: Adapter = (theme, mode) => {
     `cursor-text = ${t.surface.base}`,
     `selection-background = ${t.surface.selection}`,
     `selection-foreground = ${t.text.primary}`,
+    // Ghostty 1.2+. A relative path is read from the theme's own folder.
+    ...(options.gradient ? [`background-image = ${image}`, "background-image-fit = stretch"] : []),
   ];
   return {
     filename: slug,
@@ -43,7 +47,16 @@ export const ghostty: Adapter = (theme, mode) => {
     content: lines.join("\n") + "\n",
     install: {
       path: `~/.config/ghostty/themes/${slug}`,
-      then: `set theme = ${slug} in your Ghostty config`,
+      then: options.gradient
+        ? `set theme = ${slug} in your Ghostty config (Ghostty 1.2 or later)`
+        : `set theme = ${slug} in your Ghostty config`,
     },
+    ...(options.gradient && {
+      image: {
+        filename: image,
+        mimeType: "image/png",
+        bytes: () => gradientPng(gradient(theme, mode)),
+      },
+    }),
   };
 };

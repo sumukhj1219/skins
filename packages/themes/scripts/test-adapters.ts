@@ -6,7 +6,10 @@
  *   node scripts/test-adapters.ts [outDir]
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { adapters, swatches, type TargetId } from "../src/adapters/index.ts";
+import { inflateSync } from "node:zlib";
+import { AA_BODY, contrast } from "../src/contrast.ts";
+import { gradient } from "../src/gradient.ts";
+import { adapters, gradientTargets, swatches, type TargetId } from "../src/adapters/index.ts";
 import { themeSchema, type Theme } from "../src/schema.ts";
 
 const dir = new URL("../themes/", import.meta.url);
@@ -57,6 +60,42 @@ for (const theme of themes) {
     }
   }
 }
+// Gradient variants: readable, and well formed for each tool that has one.
+const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+let gradientFiles = 0;
+for (const theme of themes) {
+  for (const mode of ["dark", "light"] as const) {
+    const where = `gradient ${theme.id} ${mode}`;
+    const t = theme.variants[mode];
+    for (const stop of gradient(theme, mode).stops) {
+      for (const text of [t.text.primary, t.text.muted]) {
+        if (contrast(text, stop) < AA_BODY) fail(`${where}: ${text} on ${stop} fails AA`);
+      }
+    }
+    for (const target of gradientTargets) {
+      const file = adapters[target](theme, mode, { gradient: true });
+      gradientFiles++;
+      if (!file.filename.includes("-gradient")) fail(`${where} ${target}: name`);
+      if (target === "t3-code") {
+        const css = String(JSON.parse(file.content).css ?? "");
+        if (!css.includes("linear-gradient(")) fail(`${where} t3-code: no gradient css`);
+      } else {
+        if (!file.image || !file.content.includes(`background-image = ${file.image.filename}`)) {
+          fail(`${where} ghostty: no background image`);
+          continue;
+        }
+        const bytes = file.image.bytes();
+        if (!png.every((b, i) => bytes[i] === b)) fail(`${where} ghostty: not a PNG`);
+        const view = new DataView(bytes.buffer);
+        const [w, h] = [view.getUint32(16), view.getUint32(20)];
+        const idat = bytes.subarray(41, 41 + view.getUint32(33));
+        if (inflateSync(idat).length !== h * (1 + w * 3)) fail(`${where} ghostty: bad image data`);
+      }
+    }
+  }
+}
+console.log(`Checked ${gradientFiles} gradient files.`);
+
 console.log(
   failures
     ? `\n${failures} failures.`
