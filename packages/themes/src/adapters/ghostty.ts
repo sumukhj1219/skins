@@ -20,6 +20,9 @@ const ansi = [
   "brightWhite",
 ] as const;
 
+/** Where a gradient theme expects its image: beside it in the themes folder. */
+const ghosttyImagePath = (image: string) => `~/.config/ghostty/themes/${image}`;
+
 /**
  * Ghostty theme file: plain `key = value` config lines, saved under
  * ~/.config/ghostty/themes/. See ghostty.org/docs/features/theme.
@@ -37,8 +40,12 @@ export const ghostty: Adapter = (theme, mode, options = {}) => {
     `cursor-text = ${t.surface.base}`,
     `selection-background = ${t.surface.selection}`,
     `selection-foreground = ${t.text.primary}`,
-    // Ghostty 1.2+. A relative path is read from the theme's own folder.
-    ...(options.gradient ? [`background-image = ${image}`, "background-image-fit = stretch"] : []),
+    // Ghostty 1.2+. A relative path is read from the config's folder, not the
+    // theme's, so point at the themes folder; Ghostty expands ~. The CLI
+    // swaps in the exact path it saved the image to.
+    ...(options.gradient
+      ? [`background-image = ${ghosttyImagePath(image)}`, "background-image-fit = stretch"]
+      : []),
   ];
   return {
     filename: slug,

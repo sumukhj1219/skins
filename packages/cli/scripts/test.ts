@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 import { adapters } from "@skins/themes/adapters";
 import type { Theme } from "@skins/themes";
 import { setTheme, unsetTheme } from "../src/ghostty-config.ts";
-import { isThemeFile } from "../src/theme-file.ts";
+import { isThemeFile, withImagePath } from "../src/theme-file.ts";
 
 const themesDir = fileURLToPath(
   new URL("../../themes/", import.meta.resolve("@skins/themes/adapters")),
@@ -229,10 +229,10 @@ try {
   check(
     r.code === 0 &&
       readFileSync(path.join(ghosttyThemes, "skins-kanagawa-dark-gradient"), "utf8").includes(
-        "background-image = skins-kanagawa-dark-gradient.png",
+        `background-image = ${path.join(ghosttyThemes, "skins-kanagawa-dark-gradient.png")}\n`,
       ) &&
       png.subarray(1, 4).toString() === "PNG",
-    "--gradient saves Ghostty's gradient theme and its image",
+    "--gradient saves Ghostty's gradient theme and its image, at the image's full path",
   );
   check(
     readFileSync(ghosttyConfig, "utf8").includes("theme = skins-kanagawa-dark-gradient"),
@@ -248,8 +248,21 @@ try {
   );
   check(
     !isThemeFile("ghostty", "background-image = /etc/passwd\n", "skins-x-dark-gradient.png") &&
-      !isThemeFile("ghostty", "background-image = skins-x-dark-gradient.png\n"),
+      !isThemeFile(
+        "ghostty",
+        "background-image = ~/.config/ghostty/themes/skins-x-dark-gradient.png\n",
+      ),
     "a Ghostty file may only point at its own gradient image",
+  );
+  check(
+    isThemeFile(
+      "ghostty",
+      "background-image = skins-x-dark-gradient.png\n",
+      "skins-x-dark-gradient.png",
+    ) &&
+      withImagePath("background-image = skins-x-dark-gradient.png\n", "/t/x.png") ===
+        "background-image = /t/x.png\n",
+    "the old bare image name is still accepted, and rewritten to the full path",
   );
 
   r = await run("remove", "kanagawa");

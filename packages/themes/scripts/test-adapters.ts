@@ -81,7 +81,12 @@ for (const theme of themes) {
         const css = String(JSON.parse(file.content).css ?? "");
         if (!css.includes("linear-gradient(")) fail(`${where} t3-code: no gradient css`);
       } else {
-        if (!file.image || !file.content.includes(`background-image = ${file.image.filename}`)) {
+        if (
+          !file.image ||
+          !file.content.includes(
+            `background-image = ~/.config/ghostty/themes/${file.image.filename}\n`,
+          )
+        ) {
           fail(`${where} ghostty: no background image`);
           continue;
         }
