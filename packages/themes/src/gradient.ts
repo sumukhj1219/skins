@@ -67,6 +67,11 @@ function chunk(type: string, data: Uint8Array) {
   return out;
 }
 
+function deflate(raw: Uint8Array): Uint8Array {
+  const z = zlib();
+  return z ? new Uint8Array(z.deflateSync(raw, { level: 9 })) : zlibStored(raw);
+}
+
 /** zlib data with uncompressed (stored) deflate blocks: no zlib needed. */
 function zlibStored(raw: Uint8Array) {
   const blocks = Math.ceil(raw.length / 65535);
@@ -93,17 +98,37 @@ function zlibStored(raw: Uint8Array) {
   return out;
 }
 
-/** Encodes 8-bit pixels as a PNG: RGB (3 channels) or RGBA (4). */
+/**
+ * Node's zlib, found without an import so this file still bundles for the
+ * browser, where it's undefined and PNGs use stored blocks instead.
+ */
+function zlib() {
+  const node = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process;
+  return node?.getBuiltinModule?.("node:zlib") as typeof import("node:zlib") | undefined;
+}
+
+/**
+ * Encodes 8-bit pixels as a PNG: RGB (3 channels) or RGBA (4). Rows use the
+ * Sub filter (each byte minus the one a pixel to its left), which makes
+ * smooth gradients compress well; with Node's zlib the data is deflated.
+ */
 function png(
   width: number,
   height: number,
   channels: 3 | 4,
-  pixel: (x: number, y: number) => number[],
+  /** Writes row y's pixels, `channels` bytes each, into `row`. */
+  fillRow: (y: number, row: Uint8Array) => void,
 ) {
   const stride = 1 + width * channels;
   const raw = new Uint8Array(height * stride);
+  const row = new Uint8Array(width * channels);
   for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) raw.set(pixel(x, y), y * stride + 1 + x * channels);
+    fillRow(y, row);
+    const at = y * stride;
+    raw[at] = 1; // Sub
+    for (let i = 0; i < row.length; i++) {
+      raw[at + 1 + i] = (row[i] - (i >= channels ? row[i - channels] : 0)) & 0xff;
+    }
   }
   const header = new Uint8Array(13);
   const view = new DataView(header.buffer);
@@ -113,7 +138,7 @@ function png(
   const parts = [
     new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     chunk("IHDR", header),
-    chunk("IDAT", zlibStored(raw)),
+    chunk("IDAT", deflate(raw)),
     chunk("IEND", new Uint8Array()),
   ];
   const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
@@ -138,32 +163,54 @@ function random(seed: number) {
 /** A 32×32 tile of white and black specks, each at most ~2% opaque. */
 function grainPng() {
   const next = random(7);
-  return png(32, 32, 4, () => {
-    const v = next();
-    return [
-      v < 0.5 ? 0 : 255,
-      v < 0.5 ? 0 : 255,
-      v < 0.5 ? 0 : 255,
-      Math.round(Math.abs(v - 0.5) * 12),
-    ];
+  return png(32, 32, 4, (_, row) => {
+    for (let x = 0; x < 32; x++) {
+      const v = next();
+      row.fill(v < 0.5 ? 0 : 255, x * 4, x * 4 + 3);
+      row[x * 4 + 3] = Math.round(Math.abs(v - 0.5) * 12);
+    }
   });
 }
 
+/** An 8×8 Bayer matrix: thresholds for ordered dithering, 0 to 63. */
+const bayer = [
+  [0, 32, 8, 40, 2, 34, 10, 42],
+  [48, 16, 56, 24, 50, 18, 58, 26],
+  [12, 44, 4, 36, 14, 46, 6, 38],
+  [60, 28, 52, 20, 62, 30, 54, 22],
+  [3, 35, 11, 43, 1, 33, 9, 41],
+  [51, 19, 59, 27, 49, 17, 57, 25],
+  [15, 47, 7, 39, 13, 45, 5, 37],
+  [63, 31, 55, 23, 61, 29, 53, 21],
+];
+
 /**
- * The gradient as a small RGB PNG, for Ghostty's background-image (stretched
- * to the window, which keeps it smooth). Pure JavaScript, so it runs in the
- * browser and on the server alike.
+ * The gradient as an RGB PNG, for Ghostty's background-image. A slow fade
+ * between close colors has few 8-bit steps, so stretched it shows bands;
+ * it's drawn near screen size and dithered (each pixel nudged under half a
+ * step, in a fixed pattern), which the eye blends into a smooth fade. Deflated
+ * it's about 90 KB. Server only: it needs Node's zlib.
  */
-export function gradientPng(g: Gradient, width = 160, height = 100): Uint8Array<ArrayBuffer> {
+export function gradientPng(g: Gradient, width = 2560, height = 1600): Uint8Array<ArrayBuffer> {
+  if (!zlib()) throw new Error("gradientPng needs Node's zlib");
   const rad = (g.angle * Math.PI) / 180;
   // CSS angles: 0deg points up, 90deg right.
   const [dx, dy] = [Math.sin(rad), -Math.cos(rad)];
   const half = (Math.abs(dx) * width + Math.abs(dy) * height) / 2;
   const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const [from, to] = [rgb(g.from), rgb(g.to)];
-  return png(width, height, 3, (x, y) => {
-    const p = ((x + 0.5 - width / 2) * dx + (y + 0.5 - height / 2) * dy) / (2 * half) + 0.5;
-    const k = Math.min(1, Math.max(0, p / g.at));
-    return from.map((c, i) => Math.round(c + (to[i] - c) * k));
+  return png(width, height, 3, (y, row) => {
+    const dither = bayer[y & 7];
+    for (let x = 0; x < width; x++) {
+      const p = ((x + 0.5 - width / 2) * dx + (y + 0.5 - height / 2) * dy) / (2 * half) + 0.5;
+      const k = Math.min(1, Math.max(0, p / g.at));
+      const nudge = (dither[x & 7] + 0.5) / 64 - 0.5;
+      for (let i = 0; i < 3; i++) {
+        row[x * 3 + i] = Math.min(
+          255,
+          Math.max(0, Math.round(from[i] + (to[i] - from[i]) * k + nudge)),
+        );
+      }
+    }
   });
 }
