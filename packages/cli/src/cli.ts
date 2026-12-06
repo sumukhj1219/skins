@@ -5,7 +5,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { setTheme, themeValue, unsetTheme } from "./ghostty-config.ts";
-import { isPng, isThemeFile } from "./theme-file.ts";
+import { isPng, isThemeFile, withImagePath } from "./theme-file.ts";
 import {
   ghosttyConfigPath,
   isInstalled,
@@ -176,10 +176,10 @@ async function add(id: string, opts: Options) {
     const hadThemesDir = existsSync(tool.themesDir());
     const own = files.filter((f) => f.tool === tool);
     for (const file of own) {
-      write(file.path, file.content, opts);
+      const imagePath = file.image && path.join(tool.themesDir(), file.image.name);
+      write(file.path, imagePath ? withImagePath(file.content, imagePath) : file.content, opts);
       done(`${verb} ${tilde(file.path)}`);
-      if (file.image) {
-        const imagePath = path.join(tool.themesDir(), file.image.name);
+      if (file.image && imagePath) {
         write(imagePath, file.image.bytes, opts);
         done(`${verb} ${tilde(imagePath)}`);
       }

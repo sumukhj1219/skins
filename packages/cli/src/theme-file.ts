@@ -26,9 +26,14 @@ export function isThemeFile(tool: ToolId, content: string, image?: string): bool
   if (content.length > 256 * 1024) return false;
   switch (tool) {
     case "ghostty": {
-      // A gradient theme may also point at its own image, and nothing else.
+      // A gradient theme may also point at its own image, and nothing else:
+      // in the themes folder, or by bare name as the site served it before.
       const imageLines = image
-        ? [`background-image = ${image}`, "background-image-fit = stretch"]
+        ? [
+            `background-image = ~/.config/ghostty/themes/${image}`,
+            `background-image = ${image}`,
+            "background-image-fit = stretch",
+          ]
         : [];
       return content
         .split("\n")
@@ -44,3 +49,11 @@ const pngSignature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 /** Whether downloaded bytes are a PNG of a sensible size (Ghostty's gradient). */
 export const isPng = (bytes: Uint8Array) =>
   bytes.length < 1024 * 1024 && pngSignature.every((b, i) => bytes[i] === b);
+
+/**
+ * Points a Ghostty gradient theme at the exact path its image was saved to.
+ * Ghostty reads a relative path from the config's folder, and the themes
+ * folder may not be ~/.config/ghostty/themes (XDG_CONFIG_HOME).
+ */
+export const withImagePath = (content: string, imagePath: string) =>
+  content.replace(/^background-image = .*$/m, `background-image = ${imagePath}`);
