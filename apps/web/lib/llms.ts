@@ -1,18 +1,8 @@
 import { themes, type Theme } from "@skins/themes";
-import { adapters, gradientTargets, type TargetId } from "@skins/themes/adapters";
-import { repoUrl, siteUrl, themeFilePath } from "@/lib/site";
+import { adapters, gradientTargets } from "@skins/themes/adapters";
+import { repoUrl, siteTools, siteUrl, themeFilePath } from "@/lib/site";
 
-const tools: { id: TargetId; name: string; note?: string; extra?: string[] }[] = [
-  {
-    id: "claude-code",
-    name: "Claude Code",
-    note: "Claude Code watches ~/.claude/themes/; if that folder didn't exist when it started, restart it once.",
-  },
-  {
-    id: "codex-cli",
-    name: "Codex CLI",
-    note: "The theme colors code blocks and diffs; the rest of Codex uses the terminal's colors, so pair it with the Ghostty theme.",
-  },
+const tools: { id: (typeof siteTools)[number]; name: string; note?: string; extra?: string[] }[] = [
   { id: "ghostty", name: "Ghostty" },
   {
     id: "t3-code",
@@ -45,17 +35,17 @@ function installSection(tool: (typeof tools)[number]) {
 
 function themeLine(theme: Theme) {
   const accent = theme.variants.dark.accent.base;
-  return `- \`${theme.id}\`: ${theme.name} (dark accent ${accent}). Example: [Claude Code, dark](${siteUrl}${themeFilePath(theme.id, "claude-code", "dark")})`;
+  return `- \`${theme.id}\`: ${theme.name} (dark accent ${accent}). Example: [Ghostty, dark](${siteUrl}${themeFilePath(theme.id, "ghostty", "dark")})`;
 }
 
 export function llmsTxt() {
   const brands = themes.filter((t) => t.category === "brand");
   const classics = themes.filter((t) => t.category === "classic");
-  const toolIds = Object.keys(adapters).join(", ");
+  const toolIds = siteTools.join(", ");
 
   return `# Skins
 
-> Themes for Claude Code, Codex CLI, T3 Code and Ghostty, inspired by developer brands and classic editor themes. Every theme has a dark and a light variant and passes WCAG AA contrast. Themes are unofficial and not affiliated with the brands that inspired them.
+> Themes for T3 Code and Ghostty, with optional gradient backgrounds, inspired by developer brands and classic editor themes. Every theme has a dark and a light variant and passes WCAG AA contrast. Themes are unofficial and not affiliated with the brands that inspired them.
 
 Preview themes at ${siteUrl}/?theme=<theme>&mode=<dark|light>&app=<tool>.
 

@@ -8,7 +8,6 @@ import { setTheme, themeValue, unsetTheme } from "./ghostty-config.ts";
 import { isPng, isThemeFile } from "./theme-file.ts";
 import {
   ghosttyConfigPath,
-  hasGradient,
   isInstalled,
   slug,
   tools,
@@ -19,7 +18,7 @@ import {
 
 const site = (process.env.SKINS_URL || "https://skins.sumukh.art").replace(/\/$/, "");
 
-const help = `skins: install Skins themes for Claude Code, Codex CLI, T3 Code and Ghostty
+const help = `skins: install Skins themes for T3 Code and Ghostty, on macOS and Linux
 
 Usage
   skins add <theme>      Install a theme for every tool found on this machine
@@ -29,9 +28,8 @@ Usage
 Options
   -m, --mode <mode>      dark (default), light, or both. With both, Ghostty
                          follows your system's light or dark setting
-  --gradient             A gradient background, for T3 Code and Ghostty
-                         (1.2 or later); other tools get the solid theme
-  --claude-code, --codex-cli, --t3-code, --ghostty
+  --gradient             A gradient background (Ghostty needs 1.2 or later)
+  --t3-code, --ghostty
                          Only these tools, installed or not
   --all                  Every tool, installed or not
   --files-only           Only save theme files; don't change any settings
@@ -103,7 +101,7 @@ function pickTools(opts: Options) {
   const found = tools.filter(isInstalled);
   if (!found.length) {
     throw new CliError(
-      "Didn't find Claude Code, Codex CLI, T3 Code or Ghostty on this machine.\n" +
+      "Didn't find T3 Code or Ghostty on this machine.\n" +
         "Name a tool to install for it anyway, e.g. `--ghostty`, or use `--all`.",
     );
   }
@@ -136,7 +134,7 @@ async function add(id: string, opts: Options) {
   const files = await Promise.all(
     targets.flatMap((tool) =>
       opts.modes.map(async (mode) => {
-        const gradient = opts.gradient && hasGradient(tool);
+        const gradient = opts.gradient;
         const name = slug(theme.id, mode, gradient);
         const url = `${site}/t/${theme.id}/${tool.id}/${mode}${gradient ? "/gradient" : ""}`;
         const image =
@@ -186,21 +184,9 @@ async function add(id: string, opts: Options) {
         done(`${verb} ${tilde(imagePath)}`);
       }
     }
-    if (opts.gradient && !hasGradient(tool)) {
-      next(`${tool.name} themes can't have a gradient, so this is the solid theme`);
-    }
     const names = own.map((f) => f.name);
 
-    if (tool.id === "claude-code") {
-      next(
-        `Run /theme in Claude Code and pick ${opts.modes.map((m) => `“${title(theme, m)}”`).join(" or ")}`,
-      );
-      if (!hadThemesDir)
-        next("Restart Claude Code first if it's running, so it sees the new themes folder");
-    } else if (tool.id === "codex-cli") {
-      next(`Run /theme in Codex and pick ${names.join(" or ")}`);
-      next("Codex uses your terminal's colors elsewhere, so pair it with the Ghostty theme");
-    } else if (tool.id === "ghostty") {
+    if (tool.id === "ghostty") {
       const named = (mode: Mode) => own.find((f) => f.mode === mode)?.name;
       const value = themeValue(named("light"), named("dark"));
       if (opts.filesOnly) {
@@ -268,7 +254,7 @@ function remove(id: string, opts: Options) {
   }
   if (!found) console.log(`No ${id} theme files were found.`);
   else if (!opts.dryRun) {
-    console.log("\nIf a tool was using it, pick another theme there with /theme.");
+    console.log("\nIf T3 Code was using it, pick another theme in its settings.");
   }
 }
 
@@ -337,6 +323,16 @@ async function main(argv: string[]) {
     if (!theme) throw new CliError(`Which theme? For example: skins ${command} dracula`);
     return theme.toLowerCase();
   };
+
+  // macOS and Linux only: Ghostty has no Windows build, and T3 Code imports
+  // its theme file in the app on any OS.
+  if (process.platform === "win32" && command !== "list" && command !== "ls") {
+    throw new CliError(
+      "skins-cli runs on macOS and Linux. On Windows, open " +
+        `${site}/?app=t3-code, download the T3 Code theme, and import it in\n` +
+        "T3 Code: Settings → Appearance → Create theme.",
+    );
+  }
 
   switch (command) {
     case "add":

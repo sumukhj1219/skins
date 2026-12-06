@@ -16,7 +16,8 @@ import {
   useSelectedTheme,
 } from "./selection";
 import { TargetTabs, type TargetPanel } from "./target-tabs";
-import { InstallCommand, InstallHint, useThemeFile } from "./export-controls";
+import { InstallCommand, InstallHint, useThemeFile, WindowsInstall } from "./export-controls";
+import { usePlatform } from "./platform";
 import { themeFilePath } from "@/lib/site";
 import { GradientToggle, ModeToggle } from "./theme-controls";
 import { themeVars } from "./theme";
@@ -30,6 +31,8 @@ export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: Tar
   const hasGradient = isTarget(app) && gradientTargets.includes(app);
   const showGradient = gradient && hasGradient;
   const file = useThemeFile(theme, mode, app, showGradient);
+  const platform = usePlatform();
+  const href = themeFilePath(theme.id, app, mode) + (showGradient ? "/gradient" : "");
   // Read by the T3 Code and Ghostty previews; "none" keeps them solid.
   const style = {
     ...themeVars(theme.variants[mode]),
@@ -56,12 +59,17 @@ export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: Tar
         }
         footer={
           <div className="flex max-w-full flex-col items-center gap-3">
-            <InstallCommand theme={theme} mode={mode} gradient={showGradient} />
-            {file && (
-              <InstallHint
-                file={file}
-                href={themeFilePath(theme.id, app, mode) + (showGradient ? "/gradient" : "")}
+            {platform === "windows" ? (
+              <WindowsInstall
+                file={app === "t3-code" ? file : undefined}
+                href={href}
+                onShowT3={() => select("app", "t3-code")}
               />
+            ) : (
+              <>
+                <InstallCommand theme={theme} mode={mode} gradient={showGradient} />
+                {file && <InstallHint file={file} href={href} />}
+              </>
             )}
           </div>
         }

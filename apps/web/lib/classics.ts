@@ -1,7 +1,6 @@
 import { themes, type Theme, type ThemeMode } from "@skins/themes";
-import { adapters, swatches, type TargetId } from "@skins/themes/adapters";
-
-const targetIds = Object.keys(adapters) as TargetId[];
+import { swatches, type TargetId } from "@skins/themes/adapters";
+import { siteTools } from "@/lib/site";
 
 export type ClassicBadge = {
   id: string;
@@ -14,7 +13,7 @@ export type ThemeStrips = Record<string, Record<TargetId, Record<ThemeMode, stri
 
 const byTool = (theme: Theme) =>
   Object.fromEntries(
-    targetIds.map((target) => [
+    siteTools.map((target) => [
       target,
       { dark: swatches(theme, "dark", target), light: swatches(theme, "light", target) },
     ]),

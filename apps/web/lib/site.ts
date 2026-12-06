@@ -1,3 +1,5 @@
+import type { TargetId } from "@skins/themes/adapters";
+
 /**
  * The site's public origin, used for canonical URLs, Open Graph tags, the
  * sitemap and llms.txt. NEXT_PUBLIC_SITE_URL overrides it (e.g. for previews).
@@ -9,16 +11,15 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://skins.sumuk
 
 export const siteName = "Skins";
 
-export const siteTitle = "Skins: Themes for Claude Code, Codex CLI, T3 Code and Ghostty";
+export const siteTitle = "Skins: Themes for T3 Code and Ghostty";
 
 export const siteDescription =
-  "Themes for Claude Code, Codex CLI, T3 Code and Ghostty, inspired by the dev tools you build with and the classic editor themes you love. Preview them live, then copy or download.";
+  "Themes for T3 Code and Ghostty, with gradient backgrounds, inspired by the dev tools you build with and the classic editor themes you love. Preview them live, then copy or download.";
 
 export const siteKeywords = [
-  "Claude Code theme",
-  "Codex CLI theme",
   "T3 Code theme",
   "Ghostty theme",
+  "Ghostty gradient background",
   "terminal theme",
   "terminal color scheme",
   "dark theme",
@@ -29,6 +30,13 @@ export const siteKeywords = [
   "Nord",
   "Gruvbox",
 ];
+
+/**
+ * The tools the site and CLI offer. @skins/themes still has adapters for
+ * Claude Code and Codex CLI, and /t/ still serves their files for older CLI
+ * versions, but they aren't shown or installed.
+ */
+export const siteTools = ["t3-code", "ghostty"] as const satisfies readonly TargetId[];
 
 export const themeFilePath = (theme: string, target: string, mode: string) =>
   `/t/${theme}/${target}/${mode}`;
