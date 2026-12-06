@@ -60,20 +60,70 @@ export function InstallCommand({
   const command = cliCommand(theme.id, mode, gradient);
   const { copied, copy } = useCopy(command, command);
   return (
-    <div className="flex max-w-full items-center gap-1 rounded-xl border border-badge-border bg-badge py-1 pr-1 pl-3">
-      <code className="min-w-0 overflow-x-auto px-1 font-mono text-xs whitespace-nowrap text-foreground sm:px-2 sm:text-sm">
-        {command}
-      </code>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={copied ? "Copied" : "Copy install command"}
-        title="Copy command"
-        className={cn(badgeVariants(), "h-8 shrink-0 px-2.5")}
-      >
-        <CopyIconSwap copied={copied} />
-      </button>
+    <div className="flex max-w-full flex-col items-start">
+      {/* The CLI is for macOS and Linux shells; Windows gets WindowsInstall. */}
+      <span className="rounded-t-lg border border-b-0 border-badge-border bg-badge px-3 pt-1 pb-0.5 font-mono text-[11px] text-muted sm:text-xs">
+        zsh / Linux
+      </span>
+      <div className="flex max-w-full items-center gap-1 rounded-xl rounded-tl-none border border-badge-border bg-badge py-1 pr-1 pl-3">
+        <code className="min-w-0 overflow-x-auto px-1 font-mono text-xs whitespace-nowrap text-foreground sm:px-2 sm:text-sm">
+          {command}
+        </code>
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={copied ? "Copied" : "Copy install command"}
+          title="Copy command"
+          className={cn(badgeVariants(), "h-8 shrink-0 px-2.5")}
+        >
+          <CopyIconSwap copied={copied} />
+        </button>
+      </div>
     </div>
+  );
+}
+
+/**
+ * Windows has no CLI support and no Ghostty: offer the T3 Code file, which
+ * T3 Code imports on any OS.
+ */
+export function WindowsInstall({
+  file,
+  href,
+  onShowT3,
+}: {
+  /** The T3 Code file, or undefined on the Ghostty tab. */
+  file?: ThemeFile;
+  href: string;
+  onShowT3: () => void;
+}) {
+  if (!file) {
+    return (
+      <p className="max-w-md text-center text-xs/5 text-balance text-foreground/60 sm:text-sm/6">
+        Ghostty isn&apos;t available on Windows.{" "}
+        <button
+          type="button"
+          onClick={onShowT3}
+          className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+        >
+          Get the T3 Code theme
+        </button>{" "}
+        instead.
+      </p>
+    );
+  }
+  return (
+    <p className="max-w-md text-center text-xs/5 text-balance text-foreground/60 sm:text-sm/6">
+      On Windows, download{" "}
+      <a
+        href={href}
+        download={file.filename}
+        className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+      >
+        {file.filename}
+      </a>
+      , then {file.install.then}.
+    </p>
   );
 }
 

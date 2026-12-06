@@ -1,7 +1,5 @@
 import { themes } from "@skins/themes";
 import { Suspense } from "react";
-import { ClaudeCodePreview } from "./claude-code-preview";
-import { CodexCliPreview } from "./codex-cli-preview";
 import { ghosttyMono, macFallback } from "./fonts";
 import { GhosttyPreview } from "./ghostty-preview";
 import { PreviewStudio } from "./preview-studio";
@@ -10,9 +8,7 @@ import type { TargetPanel } from "./target-tabs";
 
 const panels: TargetPanel[] = [
   { id: "t3-code", label: "T3 Code", content: <T3CodePreview /> },
-  { id: "claude-code", bleed: true, label: "Claude Code", content: <ClaudeCodePreview /> },
   { id: "ghostty", bleed: true, label: "Ghostty", content: <GhosttyPreview /> },
-  { id: "codex-cli", bleed: true, label: "Codex CLI", content: <CodexCliPreview /> },
 ];
 
 export function PreviewSection() {

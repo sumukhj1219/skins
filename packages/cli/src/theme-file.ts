@@ -34,13 +34,6 @@ export function isThemeFile(tool: ToolId, content: string, image?: string): bool
         .split("\n")
         .every((line) => line === "" || ghosttyLine.test(line) || imageLines.includes(line));
     }
-    case "codex-cli":
-      return (
-        content.startsWith("<?xml") &&
-        content.trimEnd().endsWith("</plist>") &&
-        !content.includes("<!ENTITY")
-      );
-    case "claude-code":
     case "t3-code":
       return isJsonObject(content);
   }
