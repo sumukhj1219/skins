@@ -67,7 +67,7 @@ export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: Tar
               />
             ) : (
               <>
-                <InstallCommand theme={theme} mode={mode} gradient={showGradient} />
+                <InstallCommand theme={theme} tool={app} mode={mode} gradient={showGradient} />
                 {file && <InstallHint file={file} href={href} />}
               </>
             )}
