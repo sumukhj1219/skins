@@ -43,21 +43,21 @@ function CopyIconSwap({ copied }: { copied: boolean }) {
   );
 }
 
-/**
- * The one-line CLI install: it covers every tool the CLI finds, so one theme
- * matches everywhere.
- */
+/** The one-line CLI install, for the tool being previewed. */
 export function InstallCommand({
   theme,
+  tool,
   mode,
   gradient = false,
 }: {
   theme: Theme;
+  /** The previewed tool's id, which is also its CLI flag. */
+  tool: string;
   mode: ThemeMode;
-  /** Ask for gradients: the CLI gives them to the tools that have one. */
+  /** Ask for the gradient variant. */
   gradient?: boolean;
 }) {
-  const command = cliCommand(theme.id, mode, gradient);
+  const command = cliCommand(theme.id, tool, mode, gradient);
   const { copied, copy } = useCopy(command, command);
   return (
     <div className="flex max-w-full flex-col items-start">

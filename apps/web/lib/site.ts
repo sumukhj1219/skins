@@ -44,9 +44,13 @@ export const themeFilePath = (theme: string, target: string, mode: string) =>
 /** The npm package for the `skins` CLI (the name `skins` is taken on npm). */
 const cliPackage = "skins-cli";
 
-/** One command that installs a theme for every supported tool found. */
-export const cliCommand = (theme: string, mode: string, gradient = false) =>
-  [`npx ${cliPackage} add ${theme}`, mode === "light" && "--mode light", gradient && "--gradient"]
+/** The command that installs a theme for one tool: --t3-code or --ghostty. */
+export const cliCommand = (theme: string, tool: string, mode: string, gradient = false) =>
+  [
+    `npx ${cliPackage} add ${theme} --${tool}`,
+    mode === "light" && "--mode light",
+    gradient && "--gradient",
+  ]
     .filter(Boolean)
     .join(" ");
 
