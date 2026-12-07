@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 
 export type Mode = "dark" | "light";
-export type ToolId = "ghostty" | "t3-code";
+export type ToolId = "claude-code" | "codex-cli" | "ghostty" | "t3-code";
 
 export type Tool = {
   id: ToolId;
@@ -18,11 +18,29 @@ export type Tool = {
 };
 
 const env = (name: string) => process.env[name] || undefined;
+const claudeHome = () => env("CLAUDE_CONFIG_DIR") ?? path.join(homedir(), ".claude");
+const codexHome = () => env("CODEX_HOME") ?? path.join(homedir(), ".codex");
 const ghosttyHome = () =>
   path.join(env("XDG_CONFIG_HOME") ?? path.join(homedir(), ".config"), "ghostty");
 const t3Home = () => path.join(homedir(), ".t3");
 
 export const tools: Tool[] = [
+  {
+    id: "claude-code",
+    name: "Claude Code",
+    bin: "claude",
+    home: claudeHome,
+    themesDir: () => path.join(claudeHome(), "themes"),
+    ext: ".json",
+  },
+  {
+    id: "codex-cli",
+    name: "Codex CLI",
+    bin: "codex",
+    home: codexHome,
+    themesDir: () => path.join(codexHome(), "themes"),
+    ext: ".tmTheme",
+  },
   {
     id: "ghostty",
     name: "Ghostty",
@@ -47,6 +65,9 @@ export const tools: Tool[] = [
  */
 export const slug = (theme: string, mode: Mode, gradient = false) =>
   `skins-${theme}-${mode}${gradient ? "-gradient" : ""}`;
+
+/** The tools whose themes have a gradient variant. */
+export const hasGradient = (tool: Tool) => tool.id === "t3-code" || tool.id === "ghostty";
 
 /** Finds a command on PATH, or returns undefined. */
 export function which(bin: string): string | undefined {

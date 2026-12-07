@@ -61,7 +61,7 @@ export function PreviewStudio({ themes, panels }: { themes: Theme[]; panels: Tar
           <div className="flex max-w-full flex-col items-center gap-3">
             {platform === "windows" ? (
               <WindowsInstall
-                file={app === "t3-code" ? file : undefined}
+                file={app === "ghostty" ? undefined : file}
                 href={href}
                 onShowT3={() => select("app", "t3-code")}
               />
