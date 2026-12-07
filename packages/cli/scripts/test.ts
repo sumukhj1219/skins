@@ -59,18 +59,14 @@ check(
 
 // A stand-in for the site: /themes.json and /t/<theme>/<tool>/<mode>
 // The CLI's file check must accept every file the adapters make.
-// The CLI installs for T3 Code and Ghostty only.
-const cliTools = Object.entries(adapters).filter(
-  ([tool]) => tool === "t3-code" || tool === "ghostty",
-);
 const rejected = themes.flatMap((theme) =>
   (["dark", "light"] as const).flatMap((mode) =>
-    cliTools.flatMap(([tool, adapt]) =>
+    Object.entries(adapters).flatMap(([tool, adapt]) =>
       [false, true]
         .map((gradient) => ({ gradient, file: adapt(theme, mode, { gradient }) }))
         .filter(
           ({ file }) =>
-            !isThemeFile(tool as "t3-code" | "ghostty", file.content, file.image?.filename),
+            !isThemeFile(tool as keyof typeof adapters, file.content, file.image?.filename),
         )
         .map(({ gradient }) => `${tool} ${theme.id} ${mode}${gradient ? " gradient" : ""}`),
     ),
@@ -85,6 +81,10 @@ check(
   "a Ghostty file with other settings is refused",
 );
 check(!isThemeFile("t3-code", "<html>"), "a JSON theme that isn't JSON is refused");
+check(
+  !isThemeFile("codex-cli", '<?xml version="1.0"?><!ENTITY x "y"></plist>'),
+  "a .tmTheme with entities is refused",
+);
 
 // When set, the server answers with a Ghostty "theme" that runs a command.
 let tamper = false;
@@ -162,6 +162,7 @@ try {
   r = await run("add", "dracula", "--mode", "dim");
   check(r.code === 1 && r.out.includes("--mode"), "a bad --mode is refused");
 
+  mkdirSync(at(".claude"));
   mkdirSync(path.dirname(ghosttyConfig), { recursive: true });
   const original = "font-size = 14\ntheme = something-else\n";
   writeFileSync(ghosttyConfig, original);
@@ -174,7 +175,16 @@ try {
       readFileSync(ghosttyFile, "utf8") === adapters.ghostty(dracula, "dark").content,
     "Ghostty theme is saved with the site's content",
   );
-  check(!existsSync(at(".t3")), "tools that aren't installed are left alone");
+  const claudeFile = at(".claude", "themes", "skins-dracula-dark.json");
+  check(
+    existsSync(claudeFile) &&
+      readFileSync(claudeFile, "utf8") === adapters["claude-code"](dracula, "dark").content,
+    "Claude Code theme is saved with the site's content",
+  );
+  check(
+    !existsSync(at(".t3")) && !existsSync(at(".codex")),
+    "tools that aren't installed are left alone",
+  );
   check(
     readFileSync(ghosttyConfig, "utf8") === "font-size = 14\ntheme = skins-dracula-dark\n",
     "Ghostty config points at the theme and keeps everything else",
@@ -190,12 +200,16 @@ try {
       "font-size = 14\ntheme = light:skins-nord-light,dark:skins-nord-dark\n",
     "--mode both sets a light/dark pair in Ghostty",
   );
-  check(!existsSync(at(".t3")), "naming a tool installs only for it");
+  check(
+    !existsSync(at(".t3")) && !existsSync(at(".claude", "themes", "skins-nord-dark.json")),
+    "naming a tool installs only for it",
+  );
 
   r = await run("add", "gruvbox", "--all", "--dry-run");
   check(
     r.code === 0 &&
       !existsSync(at(".t3")) &&
+      !existsSync(at(".codex")) &&
       !readFileSync(ghosttyConfig, "utf8").includes("gruvbox"),
     "--dry-run changes nothing",
   );
@@ -212,6 +226,12 @@ try {
     "--t3-code saves T3 Code's theme with the site's content",
   );
 
+  await run("add", "gruvbox", "--codex-cli", "--files-only");
+  check(
+    existsSync(at(".codex", "themes", "skins-gruvbox-dark.tmTheme")),
+    "--codex-cli installs the .tmTheme",
+  );
+
   r = await run("remove", "nord");
   check(
     r.code === 0 &&
@@ -221,7 +241,7 @@ try {
     "remove deletes the files and the Ghostty theme line",
   );
 
-  r = await run("add", "kanagawa", "--gradient", "--ghostty", "--t3-code");
+  r = await run("add", "kanagawa", "--gradient", "--ghostty", "--t3-code", "--claude-code");
   const ghosttyThemes = at(".config", "ghostty", "themes");
   const png = existsSync(path.join(ghosttyThemes, "skins-kanagawa-dark-gradient.png"))
     ? readFileSync(path.join(ghosttyThemes, "skins-kanagawa-dark-gradient.png"))
@@ -245,6 +265,11 @@ try {
       ).css,
     ).includes("linear-gradient("),
     "--gradient saves T3 Code's gradient theme",
+  );
+  check(
+    existsSync(at(".claude", "themes", "skins-kanagawa-dark.json")) &&
+      r.out.includes("can't have a gradient"),
+    "--gradient gives other tools the solid theme and says so",
   );
   check(
     !isThemeFile("ghostty", "background-image = /etc/passwd\n", "skins-x-dark-gradient.png") &&

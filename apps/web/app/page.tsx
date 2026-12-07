@@ -62,8 +62,8 @@ export default function Home() {
               className="mt-7 max-w-88 animate-enter text-xs/5 text-balance text-foreground/80 max-[374px]:text-[11.5px] sm:mt-10 sm:max-w-xl sm:text-lg/relaxed sm:text-foreground"
               style={{ animationDelay: "120ms" }}
             >
-              Themes for T3 Code and Ghostty, inspired by the tools you build with and the classics
-              you love.
+              Themes for Claude Code, Codex CLI, T3 Code and Ghostty, inspired by the tools you
+              build with and the classics you love.
             </p>
           </section>
           <Divider />

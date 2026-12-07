@@ -1,10 +1,10 @@
 <p align="center">
-  <img src=".github/assets/og.png" alt="Skins: Themes for T3 Code and Ghostty" width="100%" />
+  <img src=".github/assets/og.png" alt="Skins: Themes for Claude Code, Codex CLI, T3 Code and Ghostty" width="100%" />
 </p>
 
 # Skins
 
-Themes for T3 Code and Ghostty, inspired by the tools you build with and the classics you love.
+Themes for Claude Code, Codex CLI, T3 Code and Ghostty, inspired by the tools you build with and the classics you love.
 
 **[skins.sumukh.art](https://skins.sumukh.art)**
 

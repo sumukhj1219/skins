@@ -59,7 +59,7 @@ export function Footer() {
             <Wordmark compact />
           </Link>
           <p className="max-w-xs leading-relaxed text-muted">
-            Themes for T3 Code and Ghostty. Free and open source.
+            Themes for Claude Code, Codex CLI, T3 Code and Ghostty. Free and open source.
           </p>
         </div>
 

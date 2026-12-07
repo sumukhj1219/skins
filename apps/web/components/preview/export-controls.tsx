@@ -84,15 +84,15 @@ export function InstallCommand({
 }
 
 /**
- * Windows has no CLI support and no Ghostty: offer the T3 Code file, which
- * T3 Code imports on any OS.
+ * Windows has no CLI support and no Ghostty: offer the theme file to download,
+ * for T3 Code (imported in the app), Claude Code or Codex CLI.
  */
 export function WindowsInstall({
   file,
   href,
   onShowT3,
 }: {
-  /** The T3 Code file, or undefined on the Ghostty tab. */
+  /** The theme file, or undefined on the Ghostty tab. */
   file?: ThemeFile;
   href: string;
   onShowT3: () => void;
@@ -112,6 +112,12 @@ export function WindowsInstall({
       </p>
     );
   }
+  const { path, then } = file.install;
+  // ~/.claude/themes/x.json → %USERPROFILE%\.claude\themes\
+  const folder = path
+    ?.slice(0, path.lastIndexOf("/") + 1)
+    .replace(/^~\//, "%USERPROFILE%/")
+    .replaceAll("/", "\\");
   return (
     <p className="max-w-md text-center text-xs/5 text-balance text-foreground/60 sm:text-sm/6">
       On Windows, download{" "}
@@ -122,7 +128,13 @@ export function WindowsInstall({
       >
         {file.filename}
       </a>
-      , then {file.install.then}.
+      {folder && (
+        <>
+          {" "}
+          into <Code>{folder}</Code>
+        </>
+      )}
+      , then {then}.
     </p>
   );
 }
