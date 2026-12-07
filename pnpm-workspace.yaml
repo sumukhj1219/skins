@@ -1,6 +1,8 @@
 packages:
   - "apps/*"
   - "packages/*"
+  # The demo video (Remotion) is kept out of git and installs on its own.
+  - "!apps/video"
 allowBuilds:
   simple-git-hooks: false
 minimumReleaseAgeExclude:
